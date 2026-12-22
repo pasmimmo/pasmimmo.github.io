@@ -14,7 +14,7 @@ Technical Architect and DevSecOps Specialist focused on high-throughput Cloud Na
 
 ## Professional Experience
 
-### DevSecOps & Platform Engineer | Alten Italia (Client: Sisal (Flutter SEA))
+### DevSecOps & Platform Engineer | Alten Italia · Client: Sisal (Flutter SEA)
 *08/2025 – Present | Remote / Milan, Italy | 4,500+ GitHub Enterprise repositories · 20–30 OKE nodes*
 
 Platform engineering and shift-left governance for a GitHub Enterprise organization exceeding 4,500 repositories in a strictly regulated gaming market (ADM).
@@ -29,7 +29,7 @@ Platform engineering and shift-left governance for a GitHub Enterprise organizat
 - -27% CI cycle time by parallelizing tests, SonarQube analysis, Veracode scans, and Docker builds.
 - -60% SonarQube licensed LoC and +70% extraction speed by replacing legacy VM scripts with scheduled InfluxDB workflows and automated temporary project cleanup.
 
-### Technical Architect & Tech Project Lead | Magma S.r.l. (Client: Walgreens Boots Alliance (WBA))
+### Technical Architect & Tech Project Lead | Magma S.r.l. · Client: Walgreens Boots Alliance (WBA)
 *03/2021 – 08/2025 | Remote | Peak throughput up to ~3,000 TPS*
 
 Designed Cloud Native, event-driven integration architectures on Microsoft Azure supporting supply-chain operations across 9,000+ pharmacies, leading 2 engineering teams (13 developers).
@@ -44,7 +44,7 @@ Designed Cloud Native, event-driven integration architectures on Microsoft Azure
 - -10% cluster cost via event-driven KEDA autoscaling on AKS and tuned health probes.
 - -15% non-prod cost by adopting Azure Spot Instances for the secondary dev/test environment.
 
-### Algorithm Engineer | ACT Operations Research IT S.r.l. (Client: Cod19 (Hospital Emergency Platform))
+### Algorithm Engineer | ACT Operations Research IT S.r.l. · Client: Cod19 (Hospital Emergency Platform)
 *09/2020 – 02/2021 | Lomazzo (CO), Italy / Remote | Regional monitoring and hospital wards*
 
 Built Python backend services and time-series forecasting models for Cod19, a clinical decision-support platform helping hospitals anticipate Covid-19 ward capacity.
@@ -55,7 +55,7 @@ Built Python backend services and time-series forecasting models for Cod19, a cl
 **Measured Impact:**
 - Delivered predictive saturation models used by hospital departments during pandemic surge planning.
 
-### Software & ML Engineer | University of Salerno (Client: EU Research Grants PICO-E-PRO & PACIB (Dept. of Pharmacy))
+### Software & ML Engineer | University of Salerno · Client: EU Research Grants PICO-E-PRO & PACIB (Dept. of Pharmacy)
 *07/2019 – 03/2020 | Fisciano (SA), Italy | Distributed scientific computing pipelines*
 
 Contributed to competitive European applied research grants (PICO-E-PRO and PACIB), combining deep learning anomaly detection with distributed asynchronous compute.
@@ -105,4 +105,4 @@ Full ESPHome firmware rewrite for a 1.28" circular ESP32-S3 display, migrating f
 
 - **B.Sc. in Computer Science** — University of Salerno (2019)
 - **Italian:** Native — Mother tongue
-- **English:** Professional Working Proficiency — C2 Reading · C1 Writing · B1 Speaking (daily international meetings, technical documentation, and vendor escalations)
+- **English:** Professional Working Proficiency — C2 Reading · C1 Writing · B1 Speaking — daily international meetings, technical documentation, and vendor escalations

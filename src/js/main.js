@@ -68,6 +68,8 @@ function renderChrome() {
   setText('xray-section-sub', data.ui.xraySectionSub);
   setText('xray-selection-label', data.ui.xraySelectionLabel);
   setText('xray-depth-label', data.ui.xrayDepth);
+  setText('btn-layer-all', data.ui.xrayAllLabel);
+  setText('xray-tick-all', data.ui.xrayAllLabel);
 
   const controls = document.getElementById('cv-controls');
   if (controls) controls.setAttribute('aria-label', data.ui.controlsAriaLabel);

@@ -148,6 +148,8 @@ export function updateAvatarXRay(activeCode) {
  * Syncs layer selector buttons, slider value, and aria-pressed/aria-valuetext states.
  */
 export function updateLayerControls() {
+  const data = getLocaleData();
+  const allLabel = data?.ui?.xrayAllLabel || 'ALL';
   const layer = state.layer;
   const slider = document.getElementById('xray-depth-slider');
   const depthVal = document.getElementById('xray-depth-value');
@@ -157,7 +159,7 @@ export function updateLayerControls() {
     '0': { value: '0', text: '0 / 3 (L0 · Core)', label: 'L0 · Core' },
     '1': { value: '1', text: '1 / 3 (L1 · Platform)', label: 'L1 · Platform' },
     '2': { value: '2', text: '2 / 3 (L2 · Cloud)', label: 'L2 · Cloud' },
-    ALL: { value: '3', text: '3 / 3 (ALL)', label: 'ALL' }
+    ALL: { value: '3', text: `3 / 3 (${allLabel})`, label: allLabel }
   }[layer];
 
   if (slider) {
@@ -241,7 +243,7 @@ export function renderXRayView() {
           </h3>
         </div>
         <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-poster-cream text-poster-charcoal border border-poster-line shrink-0">
-          ALL
+          ${escapeHtml(data.ui.xrayAllLabel)}
         </span>
       </div>
       <p class="text-xs text-poster-muted leading-relaxed">

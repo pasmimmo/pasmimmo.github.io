@@ -6,7 +6,18 @@ const INDEX_PATH = resolve('src/index.html');
 const REQUIRED_LOCALES = ['en', 'it'];
 const REQUIRED_LAYERS = ['L0', 'L1', 'L2'];
 const FORBIDDEN_PII_KEYS = new Set(['birthdate', 'birth_date', 'dob', 'phone', 'telephone', 'address', 'street']);
-const EN_ITALIAN_LEAKS = [/\bnodi\b/i, /\bCompliance Regolatoria\b/i, /\bNuvoletta\b/i, /\bOMINIO\b/i, /\bScheda [AB]\b/i];
+const EN_ITALIAN_LEAKS = [/\bnodi\b/i, /\bCompliance Regolatoria\b/i, /\bNuvoletta\b/i, /\bOMINIO\b/i, /\bScheda [AB]\b/i, /\bTroubleshooting Avanzato\b/i, /\bIngegneria di Piattaforma\b/i];
+const IT_ENGLISH_LEAKS = [
+  /\bHomelab Infrastructure\b/i,
+  /\bRemote Ops\b/i,
+  /\bPlatform Ops\b/i,
+  /\bPlatform Engineering\b/i,
+  /\bArchitecture X-Ray\b/i,
+  /\bCORE STACK\b/,
+  /\bLoad Testing\b/i,
+  /\bSupply Chain, Secrets\b/i,
+  /\bDeep Troubleshooting\b/i
+];
 
 const errors = [];
 
@@ -38,6 +49,12 @@ function checkStrings(obj, path, locale) {
       for (const pattern of EN_ITALIAN_LEAKS) {
         if (pattern.test(obj)) {
           fail(`Possible Italian text leak (${pattern}) in EN locale at ${path}: "${obj}"`);
+        }
+      }
+    } else if (locale === 'it') {
+      for (const pattern of IT_ENGLISH_LEAKS) {
+        if (pattern.test(obj)) {
+          fail(`Possible English text leak (${pattern}) in IT locale at ${path}: "${obj}"`);
         }
       }
     }

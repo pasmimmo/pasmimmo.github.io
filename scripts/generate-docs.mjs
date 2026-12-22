@@ -84,7 +84,7 @@ function renderCvMarkdown(localeData, locale) {
   lines.push('');
 
   for (const exp of localeData.experiences) {
-    lines.push(`### ${exp.role} | ${exp.company} (${isIt ? 'Cliente' : 'Client'}: ${exp.client})`);
+    lines.push(`### ${exp.role} | ${exp.company} · ${isIt ? 'Cliente' : 'Client'}: ${exp.client}`);
     lines.push(`*${exp.period} | ${exp.location} | ${exp.scale}*`);
     lines.push('');
     lines.push(exp.narrative);

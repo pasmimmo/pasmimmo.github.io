@@ -14,28 +14,28 @@ Technical Architect e DevSecOps Specialist focalizzato su architetture Cloud Nat
 
 ## Esperienza Professionale
 
-### DevSecOps & Platform Engineer | Alten Italia (Cliente: Sisal (Flutter SEA))
+### DevSecOps & Platform Engineer | Alten Italia · Cliente: Sisal (Flutter SEA)
 *08/2025 – Presente | Remoto / Milano | 4.500+ repository su GitHub Enterprise · 20–30 nodi OKE*
 
-Platform engineering e governance shift-left per un'organizzazione GitHub Enterprise con oltre 4.500 repository nel settore gaming regolamentato ADM.
+Ingegneria di piattaforma e governance shift-left per un'organizzazione GitHub Enterprise con oltre 4.500 repository nel settore gaming regolamentato ADM.
 
 - **Cluster OKE & Runner Effimeri (ARC):** Gestione dei cluster Oracle OKE Dev/Prod (20–30 nodi) dedicati a pod Actions Runner Controller per workload Java, .NET, Python, Node.js e Go insieme a OCIR, Redis e tool di osservabilità.
 - **Mobile CI su Orka:** Configurazione di runner macOS virtualizzati su bare-metal Orka per pipeline automatizzate iOS, Android e Unity.
 - **GitHub Actions Modulare & GitOps:** Sviluppo di reusable workflow, composite action e matrici di dispatch; patching automatico dei manifest Helm/Kustomize riconciliati via ArgoCD con Ingress e service mesh.
-- **AppSec Shift-Left & Supply Chain:** Enforcement di Quality Gate SonarQube a 3 livelli (Bronze/Silver/Gold) su New Code, Veracode Firewall su Nexus Pro, firma Cosign, SBOM (Syft/Grype), TruffleHog, Trivy e CrowdStrike.
+- **AppSec Shift-Left & Supply Chain:** Applicazione di Quality Gate SonarQube a 3 livelli (Bronze/Silver/Gold) su New Code, Veracode Firewall su Nexus Pro, firma Cosign, SBOM (Syft/Grype), TruffleHog, Trivy e CrowdStrike.
 - **Compliance SBAI, Segreti & Osservabilità:** Automazione di log immutabili e checksum per gli audit ADM; gestione ESO/Sealed Secrets/OCI Vault, Backstage, Prometheus/Alertmanager, Loki/OpenSearch, InfluxDB e Grafana.
 
 **Impatto Misurato:**
 - -27% tempo ciclo CI parallelizzando test, analisi SonarQube, scansioni Veracode e build Docker.
 - -60% LoC licenziate SonarQube e +70% velocità di estrazione sostituendo vecchi script su VM con workflow schedulati su InfluxDB e dismissione automatica dei progetti temporanei.
 
-### Technical Architect & Tech Project Lead | Magma S.r.l. (Cliente: Walgreens Boots Alliance (WBA))
+### Technical Architect & Tech Project Lead | Magma S.r.l. · Cliente: Walgreens Boots Alliance (WBA)
 *03/2021 – 08/2025 | Remoto | Throughput di picco fino a ~3.000 TPS*
 
 Progettazione di architetture Cloud Native event-driven su Microsoft Azure a supporto della supply chain di oltre 9.000 farmacie, guidando 2 team ingegneristici (13 sviluppatori).
 
 - **Leadership Tecnica Multi-Team:** Coordinamento del team Java/Spring Boot (6 dev: libreria condivisa CloudMessage, JPA/Hibernate, connettori Cosmos DB, autenticazione) e del team C#/.NET (7 dev: funzioni serverless, EF Core, middleware, framework utility).
-- **Governance Architetturale & Pattern Distribuiti:** Ownership di architetture di riferimento (CQRS, Event Sourcing, Outbox/Saga), PoC, roadmap di delivery, provisioning Azure Bicep/ARM, load testing JMeter e audit enterprise internazionali.
+- **Governance Architetturale & Pattern Distribuiti:** Ownership di architetture di riferimento (CQRS, Event Sourcing, Outbox/Saga), PoC, roadmap di delivery, provisioning Azure Bicep/ARM, test di carico JMeter e audit enterprise internazionali.
 - **Middleware Core di Disaccoppiamento:** Architettura e rilascio da zero di 3 middleware: bridge Service Bus ⇄ EventHub, conversione bidirezionale SOAP ⇄ REST e connettore reattivo Cosmos DB Change Feed ⇄ Service Bus.
 - **Modernizzazione Runtime & Escalation L3:** Upgrade Blue/Green a zero downtime (Java 8→11→17, .NET Core 3→6→8) via Azure DevOps Pipelines ed escalation tecniche L3 dirette verso Microsoft Engineering su difetti AKS/JVM e SDK Service Bus.
 
@@ -44,7 +44,7 @@ Progettazione di architetture Cloud Native event-driven su Microsoft Azure a sup
 - -10% costi cluster grazie ad autoscaling event-driven KEDA su AKS e taratura dei probe di salute.
 - -15% costi ambienti non-prod tramite adozione di Azure Spot Instances per il secondo ambiente dev/test.
 
-### Algorithm Engineer | ACT Operations Research IT S.r.l. (Cliente: Cod19 (Piattaforma Ospedaliera Emergenza))
+### Algorithm Engineer | ACT Operations Research IT S.r.l. · Cliente: Cod19 (Piattaforma Ospedaliera Emergenza)
 *09/2020 – 02/2021 | Lomazzo (CO) / Remoto | Monitoraggio regionale e reparti ospedalieri*
 
 Sviluppo di servizi backend in Python e modelli predittivi su serie temporali per Cod19, piattaforma di supporto decisionale per anticipare la saturazione dei reparti Covid-19.
@@ -55,7 +55,7 @@ Sviluppo di servizi backend in Python e modelli predittivi su serie temporali pe
 **Impatto Misurato:**
 - Rilascio di modelli predittivi adottati dai reparti ospedalieri per pianificare i picchi di saturazione.
 
-### Software & ML Engineer | Università degli Studi di Salerno (Cliente: Bandi Europei PICO-E-PRO & PACIB (Dip. Farmacia))
+### Software & ML Engineer | Università degli Studi di Salerno · Cliente: Bandi Europei PICO-E-PRO & PACIB (Dip. Farmacia)
 *07/2019 – 03/2020 | Fisciano (SA) | Pipeline distribuite di calcolo scientifico*
 
 Contributo a bandi europei competitivi di ricerca applicata (PICO-E-PRO e PACIB), unendo deep learning per analisi anomalie e calcolo distribuito asincrono.
@@ -87,7 +87,7 @@ Ambiente bare-metal su Proxmox VE predisposto con Terraform, Docker Compose, rev
 
 - Hypervisor Proxmox VE (Type-1) con isolamento su VM e container LXC gestiti tramite Terraform.
 - Stack Docker Compose dietro reverse proxy Caddy / Traefik / HAProxy.
-- Backbone mesh Tailscale (WireGuard) e Cloudflare Tunnels per zero porte WAN aperte.
+- Rete mesh Tailscale (WireGuard) e Cloudflare Tunnels per zero porte WAN aperte.
 - Storage NFS dedicato per volumi container persistenti e backup.
 - Identity provider OIDC centralizzato (Pocket ID) per Home Assistant (MQTT, Zigbee, Z-Wave, Matter), Immich e Vikunja.
 
@@ -105,4 +105,4 @@ Riscrittura completa del firmware ESPHome per display circolare ESP32-S3 da 1.28
 
 - **Laurea in Informatica** — Università degli Studi di Salerno (2019)
 - **Italiano:** Madrelingua — Lingua nativa
-- **Inglese:** Livello Professionale Tecnico — Lettura C2 · Scrittura C1 · Parlato B1 (meeting internazionali quotidiani, documentazione tecnica e vendor escalation)
+- **Inglese:** Livello Professionale Tecnico — Lettura C2 · Scrittura C1 · Parlato B1 — meeting internazionali quotidiani, documentazione tecnica e vendor escalation

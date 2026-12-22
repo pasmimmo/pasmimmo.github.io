@@ -71,12 +71,12 @@ Contributed to competitive European applied research grants (PICO-E-PRO and PACI
 ## Technical Skills
 
 - **Kubernetes, Mesh & GitOps:** AKS, OKE, ArgoCD, Helm, Kustomize, KEDA, NGINX/Traefik/Envoy, Istio/Linkerd
-- **CI/CD & IaC:** GitHub Actions (4,500+ repos), ARC, Orka, Azure DevOps, Drone CI, Terraform, Bicep/ARM
+- **CI/CD & IaC:** GitHub Actions, ARC, Orka, Azure DevOps, Drone CI, Terraform, Bicep/ARM
 - **AppSec & Supply Chain:** Veracode (SAST/SCA/Firewall), SonarQube, Nexus Pro, Cosign, SBOM, TruffleHog, Trivy, CrowdStrike, SBAI, ESO/Vault/Key Vault
 - **Cloud & Systems:** Azure (Functions, Durable, Logic Apps, APIM, ACR, Entra ID, Monitor), OCI/OCIR, Docker Compose, Proxmox VE, Linux/systemd
 - **Backend, APIs & Edge:** Java (Spring Boot, JPA), C# (.NET 8, EF Core), Python (Poetry/uv), Node/TS, Go, Bash, gRPC, OpenAPI, ESPHome (MQTT/Zigbee/Matter)
-- **Messaging, Data & Observability:** Service Bus (~3,000 TPS), EventHub, RabbitMQ, Cosmos DB, PostgreSQL, SQL Server, Redis, Prometheus, Loki/OpenSearch, InfluxDB, Grafana
-- **Architecture, QA & FinOps:** Team Lead (13 devs), CQRS/Event Sourcing, Outbox/Saga, JMeter, JUnit/xUnit/Testcontainers, FinOps (-30%), Microsoft L3 Escalations
+- **Messaging, Data & Observability:** Azure Service Bus, EventHub, RabbitMQ, Cosmos DB, PostgreSQL, SQL Server, Redis, Prometheus, Loki/OpenSearch, InfluxDB, Grafana
+- **Architecture, QA & FinOps:** Technical Architecture, Team Leadership, CQRS/Event Sourcing, Outbox/Saga, JMeter, JUnit/xUnit/Testcontainers, FinOps, Microsoft L3 Escalations
 
 ---
 

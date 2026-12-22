@@ -809,7 +809,7 @@
         {
           "title": "CI/CD & IaC",
           "icon": "rocket",
-          "items": "GitHub Actions (4,500+ repos), ARC, Orka, Azure DevOps, Drone CI, Terraform, Bicep/ARM"
+          "items": "GitHub Actions, ARC, Orka, Azure DevOps, Drone CI, Terraform, Bicep/ARM"
         },
         {
           "title": "AppSec & Supply Chain",
@@ -829,12 +829,12 @@
         {
           "title": "Messaging, Data & Observability",
           "icon": "database",
-          "items": "Service Bus (~3,000 TPS), EventHub, RabbitMQ, Cosmos DB, PostgreSQL, SQL Server, Redis, Prometheus, Loki/OpenSearch, InfluxDB, Grafana"
+          "items": "Azure Service Bus, EventHub, RabbitMQ, Cosmos DB, PostgreSQL, SQL Server, Redis, Prometheus, Loki/OpenSearch, InfluxDB, Grafana"
         },
         {
           "title": "Architecture, QA & FinOps",
           "icon": "users",
-          "items": "Team Lead (13 devs), CQRS/Event Sourcing, Outbox/Saga, JMeter, JUnit/xUnit/Testcontainers, FinOps (-30%), Microsoft L3 Escalations"
+          "items": "Technical Architecture, Team Leadership, CQRS/Event Sourcing, Outbox/Saga, JMeter, JUnit/xUnit/Testcontainers, FinOps, Microsoft L3 Escalations"
         }
       ]
     }
@@ -1649,7 +1649,7 @@
         {
           "title": "CI/CD & IaC",
           "icon": "rocket",
-          "items": "GitHub Actions (4.500+ repo), ARC, Orka, Azure DevOps, Drone CI, Terraform, Bicep/ARM"
+          "items": "GitHub Actions, ARC, Orka, Azure DevOps, Drone CI, Terraform, Bicep/ARM"
         },
         {
           "title": "AppSec & Supply Chain",
@@ -1669,12 +1669,12 @@
         {
           "title": "Messaging, Dati & Osservabilità",
           "icon": "database",
-          "items": "Service Bus (~3.000 TPS), EventHub, RabbitMQ, Cosmos DB, PostgreSQL, SQL Server, Redis, Prometheus, Loki/OpenSearch, InfluxDB, Grafana"
+          "items": "Azure Service Bus, EventHub, RabbitMQ, Cosmos DB, PostgreSQL, SQL Server, Redis, Prometheus, Loki/OpenSearch, InfluxDB, Grafana"
         },
         {
           "title": "Architettura, QA & FinOps",
           "icon": "users",
-          "items": "Team Lead (13 dev), CQRS/Event Sourcing, Outbox/Saga, JMeter, JUnit/xUnit/Testcontainers, FinOps (-30%), Escalation Microsoft L3"
+          "items": "Architettura Tecnica, Team Leadership, CQRS/Event Sourcing, Outbox/Saga, JMeter, JUnit/xUnit/Testcontainers, FinOps, Escalation Microsoft L3"
         }
       ]
     }

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domenico Pascucci (@pasmimmo) — Technical Architect &amp; DevSecOps Specialist</title>
+  <meta name="description" content="Interactive 3-layer architecture portfolio and ATS-friendly CV of Domenico Pascucci (@pasmimmo) — Technical Architect &amp; DevSecOps Specialist. Kubernetes, GitOps, AppSec, Azure, OCI, and low-level systems engineering.">
+  <meta name="author" content="Domenico Pascucci (@pasmimmo)">
+  <link rel="canonical" href="https://pasmimmo.github.io/">
+
+  <!-- OpenGraph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pasmimmo.github.io/">
+  <meta property="og:title" content="Domenico Pascucci (@pasmimmo) — Technical Architect &amp; DevSecOps Specialist">
+  <meta property="og:description" content="Interactive 3-layer architecture X-Ray: from bare-metal OS and core runtimes to Kubernetes, GitOps, and shift-left AppSec.">
+  <meta property="og:image" content="https://pasmimmo.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Domenico Pascucci (@pasmimmo) — Technical Architect &amp; DevSecOps Specialist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Domenico Pascucci (@pasmimmo) — Technical Architect &amp; DevSecOps Specialist">
+  <meta name="twitter:description" content="Interactive 3-layer architecture X-Ray and ATS-friendly CV.">
+  <meta name="twitter:image" content="https://pasmimmo.github.io/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Static Compiled Tailwind CSS -->
+  <link rel="stylesheet" href="./assets/styles.css">
+
+  <!-- Structured Data (Schema.org Person, no sensitive PII) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Domenico Pascucci",
+      "alternateName": "pasmimmo",
+      "jobTitle": "Technical Architect & DevSecOps Specialist",
+      "url": "https://pasmimmo.github.io/",
+      "email": "mailto:pasmimmo@gmail.com",
+      "sameAs": [
+        "https://linkedin.com/in/pasmimmo/",
+        "https://github.com/pasmimmo"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Salerno"
+      },
+      "knowsAbout": [
+        "Kubernetes",
+        "GitOps",
+        "ArgoCD",
+        "DevSecOps",
+        "GitHub Actions",
+        "Microsoft Azure",
+        "Oracle Cloud Infrastructure",
+        "Java",
+        "C# .NET",
+        "FinOps"
+      ]
+    }
+  </script>
+</head>
+<body class="selection:bg-poster-yellow selection:text-poster-charcoal p-2 sm:p-4 md:p-5 pb-3 min-h-screen flex flex-col items-center justify-start">
+  <a id="skip-to-content" href="#main-content" class="skip-link no-print">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="no-print w-full max-w-7xl mx-auto px-3 sm:px-6 pt-2 pb-4 text-white">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-white/25 pb-3">
+      <div>
+        <p id="hero-greeting" class="text-xs sm:text-sm font-bold font-heading text-white/95 tracking-wide uppercase">
+          Hello, I'm
+        </p>
+        <div class="flex flex-wrap items-baseline gap-3 sm:gap-3.5 mt-0.5">
+          <h1 class="text-2xl sm:text-4xl lg:text-[2.45rem] font-extrabold font-display text-white tracking-tight leading-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.28)] sm:whitespace-nowrap">
+            Domenico Pascucci
+          </h1>
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white/95 italic">
+            <span id="hero-nickname-prefix">also known as</span>
+            <a href="https://github.com/pasmimmo" target="_blank" rel="noopener noreferrer" title="GitHub @pasmimmo" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-poster-coral-hover hover:bg-poster-charcoal text-white font-mono font-extrabold text-sm sm:text-base shadow-lg -rotate-1 hover:rotate-0 transition-all not-italic">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>@pasmimmo</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-start lg:items-end gap-2 w-full lg:w-auto lg:shrink-0 min-w-0">
+        <!-- Toolbar -->
+        <nav id="cv-controls" aria-label="Portfolio view and language controls" class="relative z-40 flex items-center flex-wrap sm:flex-nowrap w-full sm:w-fit max-w-full gap-1.5 bg-white/95 backdrop-blur-md p-1.5 rounded-2xl border border-poster-line shadow-lg">
+          <div class="inline-flex rounded-xl bg-poster-cream p-0.5 border border-poster-line text-xs font-bold font-heading shadow-inner" role="group" aria-label="View mode">
+            <button id="btn-view-xray" type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg transition-colors bg-poster-coral-hover text-white shadow-sm whitespace-nowrap">
+              Architecture X-Ray
+            </button>
+            <button id="btn-view-classic" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg transition-colors text-poster-muted hover:text-poster-charcoal whitespace-nowrap">
+              Classic CV
+            </button>
+          </div>
+
+          <div class="inline-flex rounded-xl bg-poster-cream p-0.5 border border-poster-line text-xs font-bold font-heading shadow-inner whitespace-nowrap" role="group" aria-label="Language">
+            <button id="btn-lang-en" type="button" aria-pressed="true" class="px-2.5 py-1 rounded-lg transition-all bg-poster-coral-hover text-white shadow-sm">
+              EN
+            </button>
+            <button id="btn-lang-it" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-lg transition-all text-poster-muted hover:text-poster-charcoal">
+              IT
+            </button>
+          </div>
+
+          <button id="btn-contacts-top" type="button" popovertarget="contacts-popover" class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-poster-charcoal bg-poster-cream hover:bg-poster-coral-light border border-poster-line rounded-xl shadow-sm transition-colors font-heading whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 text-poster-coral-text shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span id="btn-contacts-label">Contact</span>
+          </button>
+
+          <button id="btn-print-top" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-poster-charcoal bg-poster-yellow hover:bg-poster-yellow-dark rounded-xl shadow-sm transition-colors font-heading whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span id="btn-print-label">PDF</span>
+          </button>
+        </nav>
+
+        <!-- Native Popover API contacts panel (plain link group, no role="menu") -->
+        <div id="contacts-popover" popover="auto" class="contacts-popover space-y-2">
+          <div class="flex items-center justify-between border-b border-poster-line pb-1.5">
+            <span id="contacts-panel-title" class="text-[10px] font-mono font-black uppercase tracking-wider text-poster-coral-text">Direct Contact</span>
+            <span class="text-[10px] font-mono font-bold text-poster-muted">@pasmimmo</span>
+          </div>
+          <a href="mailto:pasmimmo@gmail.com" class="flex items-center gap-2.5 p-2 rounded-xl bg-poster-cream hover:bg-poster-coral-light transition-colors text-xs font-bold">
+            <svg class="w-4 h-4 text-poster-coral-text shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>pasmimmo@gmail.com</span>
+          </a>
+          <a href="https://linkedin.com/in/pasmimmo/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2 rounded-xl bg-poster-cream hover:bg-poster-coral-light transition-colors text-xs font-bold">
+            <svg class="w-4 h-4 text-poster-coral-text shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+            <span>linkedin.com/in/pasmimmo</span>
+          </a>
+          <a href="https://github.com/pasmimmo" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2 rounded-xl bg-poster-cream hover:bg-poster-coral-light transition-colors text-xs font-bold">
+            <svg class="w-4 h-4 text-poster-charcoal shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>github.com/pasmimmo</span>
+          </a>
+        </div>
+
+        <p class="inline-block px-2.5 py-1 rounded-lg bg-poster-yellow text-poster-charcoal text-xs font-extrabold font-heading tracking-wide shadow-sm leading-tight text-left lg:text-right">
+          Technical Architect &amp; DevSecOps Specialist
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Editorial Sheet -->
+  <main id="main-content" class="no-print relative w-full max-w-7xl bg-poster-cream rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-poster-line/80 p-4 sm:p-6 md:p-7 pb-4 flex flex-col justify-between">
+    <!-- Decorative side tabs -->
+    <div class="hidden sm:block absolute left-0 top-[30%] w-2.5 h-16 bg-poster-yellow rounded-r-md z-20" aria-hidden="true"></div>
+    <div class="hidden sm:block absolute left-0 top-[60%] w-2.5 h-20 bg-poster-yellow rounded-r-md z-20" aria-hidden="true"></div>
+    <div class="hidden sm:block absolute right-0 top-[40%] w-2.5 h-16 bg-poster-yellow rounded-l-md z-20" aria-hidden="true"></div>
+
+    <!-- VIEW A: INTERACTIVE X-RAY -->
+    <section id="xray-view-container" class="space-y-6" aria-labelledby="xray-section-title">
+      <div class="p-5 sm:p-7 rounded-3xl bg-white border-2 border-poster-line shadow-sm relative overflow-hidden flex flex-col items-center w-full">
+        <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-poster-line">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full xray-status-dot" aria-hidden="true"></span>
+              <h2 id="xray-section-title" class="poster-section-title text-base sm:text-xl leading-none">
+                3-Layer Architecture X-Ray
+              </h2>
+            </div>
+            <p id="xray-section-sub" class="text-xs text-poster-muted mt-1.5 pl-4.5">
+              Interactive inspection from bare-metal OS and runtimes up to distributed cloud platforms.
+            </p>
+          </div>
+          <a href="https://github.com/pasmimmo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-poster-charcoal hover:bg-poster-coral-hover text-white text-[11px] font-mono font-bold transition-colors shadow-sm self-start sm:self-center shrink-0">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>github.com/pasmimmo</span>
+          </a>
+        </div>
+
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mt-5">
+          <!-- Left: Interactive Avatar Viewport -->
+          <div class="lg:col-span-5 flex justify-center w-full min-w-0">
+            <div class="relative w-full max-w-[380px] sm:max-w-[430px] h-[440px] sm:h-[520px] flex items-center justify-center bg-poster-cream/50 rounded-2xl border-2 border-poster-line overflow-hidden select-none shadow-inner">
+              <div class="absolute inset-0 bg-[radial-gradient(#e4dccd_1.5px,transparent_1.5px)] [background-size:16px_16px] opacity-75 pointer-events-none" aria-hidden="true"></div>
+              <div id="xray-aura-backdrop" class="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(0,168,133,0.18)_0%,rgba(226,81,58,0.12)_45%,transparent_72%)] blur-xl opacity-100 transition-opacity duration-500 pointer-events-none" aria-hidden="true"></div>
+              <div class="xray-scan-beam absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-poster-coral to-transparent z-20 pointer-events-none shadow-[0_0_8px_#e2513a]" aria-hidden="true"></div>
+              <div id="xray-avatar-host" class="relative z-10 w-full h-full flex items-center justify-center p-2"></div>
+            </div>
+          </div>
+
+          <!-- Right: Controls & Layer Overview -->
+          <div class="lg:col-span-7 lg:min-h-[520px] flex flex-col gap-4 w-full min-w-0">
+            <div class="w-full shrink-0 space-y-3 p-4 sm:p-5 rounded-2xl bg-poster-cream/40 border border-poster-line">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span id="xray-selection-label" class="text-poster-muted font-bold">ACTIVE LAYER:</span>
+                <span id="xray-current-code" class="font-extrabold text-poster-charcoal">ALL</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono font-bold" role="group" aria-label="Architecture layers">
+                <button id="btn-layer-0" type="button" aria-pressed="false" class="py-2.5 px-2 rounded-xl bg-poster-cream hover:bg-poster-coral-light text-poster-charcoal border border-poster-line transition-colors text-center flex items-center justify-center shadow-sm">
+                  L0 · Core
+                </button>
+                <button id="btn-layer-1" type="button" aria-pressed="false" class="py-2.5 px-2 rounded-xl bg-poster-cream hover:bg-poster-coral-light text-poster-charcoal border border-poster-line transition-colors text-center flex items-center justify-center shadow-sm">
+                  L1 · Platform
+                </button>
+                <button id="btn-layer-2" type="button" aria-pressed="false" class="py-2.5 px-2 rounded-xl bg-poster-cream hover:bg-poster-coral-light text-poster-charcoal border border-poster-line transition-colors text-center flex items-center justify-center shadow-sm">
+                  L2 · Cloud
+                </button>
+                <button id="btn-layer-all" type="button" aria-pressed="false" class="py-2.5 px-2 rounded-xl bg-poster-cream hover:bg-poster-coral-light text-poster-charcoal border border-poster-line transition-colors text-center flex items-center justify-center shadow-sm">
+                  ALL
+                </button>
+              </div>
+
+              <div class="pt-1.5 space-y-1">
+                <div class="flex items-center justify-between text-[11px] font-mono text-poster-muted">
+                  <label id="xray-depth-label" for="xray-depth-slider">X-Ray Inspection Depth</label>
+                  <span id="xray-depth-value" class="text-poster-coral-text font-bold">3 / 3 (ALL)</span>
+                </div>
+                <input id="xray-depth-slider" type="range" min="0" max="3" value="3" step="1" aria-valuetext="3 / 3 (ALL)" class="w-full accent-poster-coral bg-poster-cream border border-poster-line rounded-lg h-2 cursor-pointer">
+                <div class="flex justify-between text-[10px] font-mono text-poster-muted px-0.5" aria-hidden="true">
+                  <span>L0 · Core</span>
+                  <span>L1 · Platform</span>
+                  <span>L2 · Cloud</span>
+                  <span>ALL</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="inspector-layer-header" class="flex-1 p-4 sm:p-5 rounded-2xl bg-poster-cream/60 border border-poster-line shadow-sm space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details Grid below Scanner -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-1">
+        <div class="lg:col-span-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="xray-tech-title" class="text-xs font-black font-heading uppercase tracking-wider text-poster-charcoal flex items-center gap-1.5">
+              Layer Technologies &amp; Competencies
+            </h3>
+            <span id="xray-tech-count-badge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-poster-cream text-poster-charcoal border border-poster-line"></span>
+          </div>
+          <div id="xray-context-filters" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter technologies by context"></div>
+          <div id="inspector-tech-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <div class="space-y-3">
+            <h3 id="xray-related-exp-title" class="text-xs font-black font-heading uppercase tracking-wider text-poster-charcoal flex items-center gap-1.5">
+              Related Work Experience
+            </h3>
+            <div id="inspector-exp-list" class="space-y-3"></div>
+          </div>
+
+          <div id="inspector-star-section" class="space-y-3 pt-1">
+            <div>
+              <h3 id="xray-star-title" class="text-xs font-black font-heading uppercase tracking-wider text-poster-charcoal flex items-center gap-1.5">
+                Deep Troubleshooting &amp; STAR Cases
+              </h3>
+              <p id="xray-star-sub" class="text-xs text-poster-muted mt-0.5">
+                Concrete production incidents and root-cause analyses.
+              </p>
+            </div>
+            <div id="inspector-star-list" class="space-y-2.5"></div>
+          </div>
+
+          <div id="inspector-homelab-section" class="space-y-3 pt-1">
+            <h3 id="xray-homelab-title" class="text-xs font-black font-heading uppercase tracking-wider text-poster-charcoal flex items-center gap-1.5">
+              Homelab &amp; Edge Projects
+            </h3>
+            <div id="inspector-homelab-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW B: CLASSIC CV -->
+    <section id="classic-view-container" class="space-y-8" hidden>
+      <section class="bg-white/85 rounded-2xl border border-poster-line p-4 sm:p-5 space-y-3" aria-labelledby="classic-milestones-title">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="classic-milestones-title" class="text-xs font-black font-heading uppercase tracking-wider text-poster-charcoal">
+            Career Milestones
+          </h2>
+          <span id="classic-milestones-sub" class="text-[11px] font-medium text-poster-muted hidden sm:inline">
+            Select a milestone to jump to details
+          </span>
+        </div>
+        <div id="classic-milestones-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-1"></div>
+      </section>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <!-- Left Column -->
+        <div class="md:col-span-5 space-y-7">
+          <section class="space-y-2.5" aria-labelledby="classic-contact-title">
+            <h2 id="classic-contact-title" class="poster-section-title">Contact</h2>
+            <div class="text-xs sm:text-sm text-poster-muted space-y-2 font-medium">
+              <p class="flex items-center gap-2 text-poster-charcoal font-semibold">
+                <svg class="w-4 h-4 text-poster-coral-text shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <a id="classic-contact-email" href="mailto:pasmimmo@gmail.com" class="hover:text-poster-coral-text transition-colors">pasmimmo@gmail.com</a>
+              </p>
+              <p class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-poster-coral-text shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+                <a id="classic-contact-linkedin" href="https://linkedin.com/in/pasmimmo/" target="_blank" rel="noopener noreferrer" class="hover:text-poster-coral-text transition-colors">linkedin.com/in/pasmimmo</a>
+              </p>
+              <p class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-poster-coral-text shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <a id="classic-contact-github" href="https://github.com/pasmimmo" target="_blank" rel="noopener noreferrer" class="hover:text-poster-coral-text transition-colors">github.com/pasmimmo</a>
+              </p>
+            </div>
+          </section>
+
+          <a href="https://pasmimmo.github.io" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 bg-white rounded-2xl border-2 border-poster-charcoal shadow-sm hover:border-poster-coral transition-colors group">
+            <img src="./assets/qr-code.svg" alt="QR Code for pasmimmo.github.io" width="80" height="80" loading="lazy" class="w-20 h-20 shrink-0 object-contain rounded-lg">
+            <div class="space-y-1">
+              <span id="classic-qr-tag" class="inline-block px-2 py-0.5 rounded-full bg-poster-coral-hover text-white text-[10px] font-mono font-bold">LIVE PORTFOLIO</span>
+              <p id="classic-qr-text" class="text-xs font-bold text-poster-charcoal font-heading leading-tight group-hover:text-poster-coral-text transition-colors">
+                Scan or open the interactive CV online
+              </p>
+              <p class="text-[11px] font-mono text-poster-coral-text font-bold">pasmimmo.github.io</p>
+            </div>
+          </a>
+
+          <section class="space-y-3" aria-labelledby="classic-skills-title">
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="classic-skills-title" class="poster-section-title">Skills &amp; Expertise</h2>
+              <span id="classic-skills-tag" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-poster-yellow text-poster-charcoal">CORE STACK</span>
+            </div>
+            <div id="classic-skills-matrix" class="p-4 rounded-2xl bg-white border border-poster-line shadow-xs space-y-3 text-xs"></div>
+          </section>
+
+          <section class="space-y-2 pt-2 border-t border-poster-line" aria-labelledby="classic-lang-title">
+            <h3 id="classic-lang-title" class="text-xs font-black font-heading uppercase tracking-wider text-poster-charcoal">Languages</h3>
+            <div id="classic-lang-list" class="space-y-1.5 text-xs text-poster-muted"></div>
+          </section>
+        </div>
+
+        <!-- Right Column -->
+        <div class="md:col-span-7 space-y-7">
+          <section class="p-4 sm:p-5 rounded-2xl bg-white border border-poster-line shadow-sm space-y-3" aria-labelledby="classic-summary-title">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-poster-line/70 pb-2.5">
+              <h2 id="classic-summary-title" class="poster-section-title text-base sm:text-lg">Executive &amp; Architectural Summary</h2>
+              <div class="inline-flex rounded-xl bg-poster-cream p-0.5 border border-poster-line text-[11px] font-bold font-heading" role="group" aria-label="Summary perspective">
+                <button id="btn-classic-sum-exec" type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg transition-all bg-poster-coral-hover text-white shadow-sm">
+                  Executive / HR
+                </button>
+                <button id="btn-classic-sum-tech" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg transition-all text-poster-muted hover:text-poster-charcoal">
+                  Tech Lead / Architect
+                </button>
+              </div>
+            </div>
+            <p id="classic-summary-text" class="text-xs sm:text-sm text-poster-charcoal leading-relaxed"></p>
+          </section>
+
+          <section id="section-education" class="space-y-3" aria-labelledby="classic-edu-title">
+            <h2 id="classic-edu-title" class="poster-section-title">Education</h2>
+            <div id="classic-edu-grid" class="grid grid-cols-1 gap-3"></div>
+            <hr class="border-poster-line pt-1">
+          </section>
+
+          <section class="space-y-5" aria-labelledby="classic-exp-title">
+            <h2 id="classic-exp-title" class="poster-section-title">Experience</h2>
+            <div id="classic-exp-list" class="space-y-5"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-6 pt-3 pb-0.5 border-t border-poster-line text-center">
+      <p id="footer-text" class="text-xs text-poster-muted font-medium">
+        Domenico Pascucci (<span class="font-bold text-poster-coral-text">@pasmimmo</span>) · Technical Architect &amp; DevSecOps Specialist · <a href="https://pasmimmo.github.io" class="text-poster-coral-text font-bold hover:underline">pasmimmo.github.io</a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Printable A4 ATS View -->
+  <div id="print-view" class="print-only w-full max-w-4xl mx-auto p-3 bg-white text-black font-sans"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

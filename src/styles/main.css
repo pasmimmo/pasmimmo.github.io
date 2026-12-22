@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@source "../index.html";
+@source "../404.html";
+@source "../js/**/*.js";
+
+/* Self-hosted variable fonts (zero external Google Fonts requests) */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("./fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("./fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url("./fonts/syne-latin-wght-normal.woff2") format("woff2");
+}
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-poster-teal: #007c62;
+  --color-poster-teal-dark: #00644f;
+  --color-poster-teal-text: #00644f;
+  --color-poster-cream: #fbf7ee;
+  --color-poster-paper: #ffffff;
+  --color-poster-coral: #e2513a;
+  --color-poster-coral-hover: #c93f2a;
+  --color-poster-coral-text: #b83722;
+  --color-poster-coral-light: #fdeee9;
+  --color-poster-yellow: #ffd152;
+  --color-poster-yellow-dark: #f0be2f;
+  --color-poster-amber-text: #855a00;
+  --color-poster-charcoal: #181615;
+  --color-poster-muted: #55504b;
+  --color-poster-line: #e4dccd;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-poster-teal);
+    color: var(--color-poster-charcoal);
+    font-family: var(--font-body);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-poster-coral-text);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-poster-charcoal);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+.poster-section-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-poster-charcoal);
+}
+
+.evo-pill {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .evo-pill:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Native Popover API styling with safe CSS Anchor Positioning & fallback */
+.contacts-popover {
+  position: fixed;
+  inset: auto;
+  top: 4.5rem;
+  right: 1.25rem;
+  margin: 0;
+  padding: 0.75rem;
+  width: 17rem;
+  border-radius: 1rem;
+  background: #ffffff;
+  border: 2px solid var(--color-poster-charcoal);
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.28);
+  color: var(--color-poster-charcoal);
+}
+
+@supports (position-area: block-end span-inline-start) {
+  .contacts-popover {
+    top: auto;
+    right: auto;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    margin-block-start: 0.5rem;
+  }
+}
+
+.contacts-popover:not(:popover-open):not(.is-open-fallback) {
+  display: none;
+}
+
+/* Interactive X-Ray SVG Layers */
+#livello-scheletro,
+#livello-pelle,
+#livello-persona {
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), filter 0.35s ease;
+  cursor: pointer;
+}
+
+#livello-scheletro:hover,
+#livello-scheletro:focus-visible {
+  filter: drop-shadow(0 0 8px rgba(0, 168, 133, 0.85));
+  outline: none;
+}
+
+#livello-pelle:hover,
+#livello-pelle:focus-visible {
+  filter: drop-shadow(0 0 8px rgba(226, 81, 58, 0.85));
+  outline: none;
+}
+
+#livello-persona:hover,
+#livello-persona:focus-visible {
+  filter: drop-shadow(0 0 8px rgba(240, 190, 47, 0.9));
+  outline: none;
+}
+
+#xray-avatar-svg {
+  transition: filter 0.35s ease;
+}
+
+.xray-status-dot {
+  background-color: var(--color-poster-teal);
+}
+
+.xray-scan-beam {
+  top: 48%;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #xray-avatar-svg.xray-all-aura {
+    animation: allAuraPulse 3s ease-in-out infinite alternate;
+  }
+
+  .xray-status-dot {
+    animation: statusPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .xray-scan-beam {
+    animation: scanVertical 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes allAuraPulse {
+  0% {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.95))
+      drop-shadow(0 0 11px rgba(0, 168, 133, 0.8))
+      drop-shadow(0 0 22px rgba(226, 81, 58, 0.5));
+  }
+  100% {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 1))
+      drop-shadow(0 0 15px rgba(226, 81, 58, 0.8))
+      drop-shadow(0 0 26px rgba(0, 168, 133, 0.7));
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes scanVertical {
+  0% { top: 3%; opacity: 0.25; }
+  50% { opacity: 0.85; }
+  100% { top: 94%; opacity: 0.25; }
+}
+
+/* Highlight pulse when jumping to a Classic CV milestone */
+.milestone-highlight {
+  background-color: #fff6d6 !important;
+  border-color: var(--color-poster-coral) !important;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+/* Printable A4 ATS-friendly layout */
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm;
+  }
+
+  * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #181615 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    display: block !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .page-break-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+}

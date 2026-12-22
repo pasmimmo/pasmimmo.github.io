@@ -1,0 +1,1734 @@
+{
+  "en": {
+    "contact": {
+      "name": "Domenico Pascucci",
+      "nickname": "pasmimmo",
+      "role": "Technical Architect & DevSecOps Specialist",
+      "email": "pasmimmo@gmail.com",
+      "linkedin": "https://linkedin.com/in/pasmimmo/",
+      "linkedinDisplay": "linkedin.com/in/pasmimmo",
+      "github": "https://github.com/pasmimmo",
+      "githubDisplay": "github.com/pasmimmo",
+      "website": "https://pasmimmo.github.io",
+      "websiteDisplay": "pasmimmo.github.io"
+    },
+    "summaries": {
+      "executive": "Technical Architect and DevSecOps Specialist focused on high-throughput Cloud Native systems, enterprise CI/CD, GitOps, and shift-left application security. Led engineering teams of up to 13 developers, standardized delivery pipelines across 4,500+ repositories, and delivered measurable FinOps reductions (up to 30% lower compute cost). Combines governance and regulatory compliance ownership with deep backend and platform troubleshooting expertise.",
+      "technical": "Hybrid systems, platform, and backend engineer experienced in migrating monolithic and containerized services to serverless, event-driven architectures on Microsoft Azure and Oracle Cloud (OCI) sustaining 3,000+ TPS. Hands-on with production Kubernetes (AKS, OKE), service meshes, ephemeral runner fleets (ARC), declarative GitOps (ArgoCD, Helm, Kustomize), IaC (Terraform, Azure Bicep/ARM), observability (Prometheus, Loki/OpenSearch, Grafana), and supply-chain security (Veracode, SonarQube, Cosign, SBOM, TruffleHog, Trivy). Strong low-level root-cause debugging across Linux/systemd (strace, perf, tcpdump, ss), cgroups, and bare-metal ESP32 firmware."
+    },
+    "layers": {
+      "L0": {
+        "id": "layer-0",
+        "code": "L0",
+        "name": "L0 · Core",
+        "subtitle": "Bare-Metal, OS & Core Runtimes",
+        "concept": "Operating systems, Linux/systemd diagnostics, backend runtimes, API contracts, low-level networking, and embedded edge firmware.",
+        "metrics": [
+          "3,000+ TPS & -30% compute cost via Java → Azure Functions (.NET 8 Isolated)",
+          "SPI DMA at 80 MHz driving LVGL 9 at 30 FPS (ESP32-S3)",
+          "-20 mA idle draw via hardware audio power gating (GPIO46)"
+        ],
+        "technologies": [
+          {
+            "name": "Linux Kernel, Systemd & OS Diagnostics",
+            "scope": "Resource quotas, cgroups v1/v2, systemd services, strace, perf, tcpdump, ss",
+            "context": "AKS / OKE clusters, Linux VMs, CI runner nodes",
+            "value": "Resolved container cgroup quota vs. JVM misalignment, eliminating recurring OOM crashes on AKS Java workloads",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "Java (8 → 11 → 17) & Spring Boot",
+            "scope": "Microservices, Spring Data JPA/Hibernate, Maven/Gradle, JUnit/Mockito/Testcontainers",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "Standardized CloudMessage library and executed zero-downtime runtime upgrades",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "C# / .NET 8 (Isolated Worker Model)",
+            "scope": "Serverless microservices, Entity Framework Core, NuGet, xUnit/NUnit",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "3,000+ TPS sustained and -30% compute cost by refactoring 23–25 Java/Spring Boot replicas into 19 serverless C#/.NET 8 Isolated Azure Functions",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "Python (Poetry & uv)",
+            "scope": "Time-series forecasting, CNN deep learning, and platform automation",
+            "context": "ACT Operations Research (Cod19), University of Salerno, Sisal",
+            "value": "Hospital bed saturation models and fast automated telemetry/KPI utilities",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "Node.js & TypeScript",
+            "scope": "Platform automation tooling, CI helpers, and supporting microservices",
+            "context": "Sisal (Flutter SEA), Platform Engineering",
+            "value": "Cross-team scripting and web/API tooling alongside multi-stack runner pipelines",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "Go & Bash",
+            "scope": "Platform CLIs, helper utilities, and CI/CD automation scripts",
+            "context": "Sisal (Flutter SEA), Platform Engineering",
+            "value": "Lightweight, low-overhead code metrics aggregation and build automation",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "gRPC / Protobuf & API Contracts",
+            "scope": "High-efficiency RPC plus OpenAPI, Swagger, and AsyncAPI specifications",
+            "context": "Walgreens Boots Alliance (WBA), Sisal",
+            "value": "Strict contract-first integration across synchronous and event-driven services",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "ESPHome & Home Assistant Protocols",
+            "scope": "ESP32-S3 bare-metal firmware, MQTT, Zigbee, Z-Wave, Matter",
+            "context": "esphome-devices, ha-smart-zone-heating, Homelab IoT",
+            "value": "LVGL 9 circular UI at 30 FPS via 80 MHz SPI DMA, LIFO carousel, assist voice/TTS, VL53L0X ToF filtering, and local smart home integration",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "Tailscale (WireGuard)",
+            "scope": "Zero-trust encrypted point-to-point mesh networking",
+            "context": "Homelab & Remote Ops",
+            "value": "Secure remote administration with zero exposed WAN ports",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "NFS",
+            "scope": "Shared network storage for virtualized workloads",
+            "context": "Homelab Proxmox & Dedicated NAS",
+            "value": "Persistent volumes for backups and container data",
+            "layers": [
+              "L0"
+            ]
+          }
+        ]
+      },
+      "L1": {
+        "id": "layer-1",
+        "code": "L1",
+        "name": "L1 · Platform",
+        "subtitle": "Containers, CI/CD, AppSec & Quality",
+        "concept": "Delivery automation, container orchestration, supply-chain security, secret scanning, observability, and load testing.",
+        "metrics": [
+          "4,500+ repositories governed by reusable pipelines",
+          "-27% CI cycle time through step parallelization",
+          "-60% SonarQube LoC & +70% metrics extraction speed"
+        ],
+        "technologies": [
+          {
+            "name": "Docker & Docker Compose",
+            "scope": "Multi-stage builds, layer caching, hardening, and multi-container orchestration",
+            "context": "Sisal, WBA, Homelab",
+            "value": "Minimal OCI-compliant images and reproducible self-hosted service stacks",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Proxmox VE (Hypervisor, VM & LXC)",
+            "scope": "Type-1 bare-metal virtualization and LXC container isolation",
+            "context": "Homelab Infrastructure",
+            "value": "Segmented, reliable virtual workloads managed alongside Terraform",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Actions Runner Controller (ARC)",
+            "scope": "Autoscaling ephemeral GitHub Actions runners on Kubernetes",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Multi-stack isolation (Java, .NET, Python, Node.js, Go) and elastic build capacity",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Orka (macOS Bare-Metal Mobile CI)",
+            "scope": "Apple bare-metal virtualization for mobile build runners",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Dedicated CI pipelines for iOS, Android, and Unity assets",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "GitHub Actions (Reusable & Composite)",
+            "scope": "Modular CI framework across 4,500+ enterprise repositories",
+            "context": "Sisal (Flutter SEA)",
+            "value": "-27% CI cycle time via parallelized tests, security scans, and image builds",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Azure DevOps Pipelines & Drone CI",
+            "scope": "Multi-platform CI/CD pipeline authoring, release gates, and automation",
+            "context": "Walgreens Boots Alliance (WBA), Prior Delivery",
+            "value": "Consistent build, test, and Blue/Green release workflows across cloud platforms",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "SonarQube (Quality Gates)",
+            "scope": "Three-tier blocking gates (Bronze/Silver/Gold) on New Code",
+            "context": "Sisal (Flutter SEA)",
+            "value": "-60% licensed LoC and +70% speed by moving metrics extraction to scheduled InfluxDB workflows",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Veracode (SAST & SCA)",
+            "scope": "Static code analysis and third-party dependency scanning",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Shift-left CVE detection blocking vulnerable merges on protected branches",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Veracode Firewall & Nexus Pro",
+            "scope": "Supply-chain proxy inspecting Maven, npm, NuGet, PyPI, and Docker",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Preventive blocking of malicious or critically vulnerable upstream packages",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Supply Chain, Secrets & Runtime Security",
+            "scope": "Cosign/Sigstore signing, SBOM (Syft/Grype), TruffleHog secret scanning, Trivy, CrowdStrike",
+            "context": "Sisal (Flutter SEA)",
+            "value": "End-to-end artifact integrity, secret-leak prevention, and container vulnerability defense",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "SBAI Regulatory Compliance (ADM)",
+            "scope": "Supervised Build and Install provenance automation",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Immutable build logs and cryptographic checksums for regulatory audits",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Observability Stack",
+            "scope": "Prometheus, Alertmanager, Loki, ELK/OpenSearch, InfluxDB, and Grafana",
+            "context": "Sisal (Flutter SEA), Platform Ops",
+            "value": "Unified metrics, centralized log aggregation, alerting, and KPI dashboards for 4,500+ repos",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Backstage (IDP) & JMeter Testing",
+            "scope": "Internal Developer Portal, service catalog, and JMeter load testing",
+            "context": "Sisal (Flutter SEA), WBA",
+            "value": "Standardized service discovery plus repeatable throughput validation before production releases",
+            "layers": [
+              "L1"
+            ]
+          }
+        ]
+      },
+      "L2": {
+        "id": "layer-2",
+        "code": "L2",
+        "name": "L2 · Cloud",
+        "subtitle": "Cloud, Orchestration, IaC & Data",
+        "concept": "Multi-cloud Kubernetes, service mesh, Infrastructure as Code, GitOps, event streaming, distributed databases, and zero-trust ingress.",
+        "metrics": [
+          "3,000+ peak TPS routed through Azure Service Bus",
+          "3 core decoupling and protocol-conversion middlewares",
+          "-10% cluster cost via KEDA & -15% non-prod via Spot Instances"
+        ],
+        "technologies": [
+          {
+            "name": "Kubernetes (AKS & OKE, 20–30 nodes)",
+            "scope": "Production container orchestration across Azure and OCI",
+            "context": "Sisal (Flutter SEA), Walgreens Boots Alliance (WBA)",
+            "value": "High-availability clusters with zero-downtime rolling updates",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Kubernetes Networking & Service Mesh",
+            "scope": "NGINX Ingress, Traefik, Envoy, Istio/Linkerd, Caddy, HAProxy",
+            "context": "Sisal (Flutter SEA), WBA, Homelab",
+            "value": "Resilient traffic routing, mTLS service-to-service communication, and edge reverse proxying",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "GitOps (ArgoCD, Helm, Kustomize)",
+            "scope": "Declarative continuous delivery reconciled from Git",
+            "context": "Sisal (Flutter SEA)",
+            "value": "CI-driven manifest patching and continuous cluster state reconciliation",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Infrastructure as Code",
+            "scope": "Terraform (Homelab), Azure Bicep, and ARM Templates",
+            "context": "Homelab Infrastructure, Walgreens Boots Alliance (WBA)",
+            "value": "Version-controlled, repeatable infrastructure provisioning across cloud and bare-metal",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "KEDA (Event-Driven Autoscaling)",
+            "scope": "Horizontal pod scaling driven by Service Bus queue depth",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "-10% cluster compute cost through demand-driven scaling",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Microsoft Azure Platform",
+            "scope": "Functions, Durable Functions, Logic Apps, APIM, AKS, ACR, Monitor/App Insights, Entra ID, Blob Storage, Spot",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "-15% non-prod cost via Spot Instances, managed identities, and full API/serverless governance",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Oracle Cloud Infrastructure (OCI, OKE, OCIR)",
+            "scope": "Enterprise cloud hosting Kubernetes build clusters, runners, and container registry",
+            "context": "Sisal (Flutter SEA)",
+            "value": "High-throughput compute and private OCI image distribution for thousands of daily pipelines",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Secret Management",
+            "scope": "External Secrets Operator (ESO), Sealed Secrets, Azure Key Vault, OCI Vault",
+            "context": "Sisal (Flutter SEA), Walgreens Boots Alliance (WBA)",
+            "value": "Encrypted GitOps-safe secret sync decrypted strictly inside authorized runtimes",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Cosmos DB & Change Feed",
+            "scope": "Distributed NoSQL storage with reactive mutation streaming",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "Change Feed ⇄ Service Bus pattern decoupling persistence from event propagation",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Azure Service Bus (3,000+ TPS)",
+            "scope": "Enterprise broker with FIFO sessions and transactional queues",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "Core transactional routing backbone serving 9,000+ retail pharmacies at 3,000+ TPS peak throughput",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Azure EventHub & RabbitMQ",
+            "scope": "High-volume event streaming and flexible AMQP message brokering",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "Service Bus ⇄ EventHub bridge and asynchronous decoupling across enterprise domains",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "PostgreSQL, Microsoft SQL Server & Redis",
+            "scope": "Relational persistence plus in-memory distributed caching",
+            "context": "Sisal, WBA",
+            "value": "Durable transactional stores protected by sub-millisecond Redis read caching",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Cloudflare Tunnels (Zero-Trust)",
+            "scope": "Authenticated outbound TLS tunnels without inbound port forwarding",
+            "context": "Homelab Infrastructure",
+            "value": "End-to-end TLS exposure with automated edge protection",
+            "layers": [
+              "L2"
+            ]
+          }
+        ]
+      }
+    },
+    "experiences": [
+      {
+        "id": "exp-alten",
+        "company": "Alten Italia",
+        "client": "Sisal (Flutter SEA)",
+        "role": "DevSecOps & Platform Engineer",
+        "period": "08/2025 – Present",
+        "location": "Remote / Milan, Italy",
+        "domain": "High-traffic gaming, betting, ADM-regulated markets",
+        "scale": "4,500+ GitHub Enterprise repositories · 20–30 OKE nodes",
+        "layers": [
+          "L0",
+          "L1",
+          "L2"
+        ],
+        "narrative": "Platform engineering and shift-left governance for a GitHub Enterprise organization exceeding 4,500 repositories in a strictly regulated gaming market (ADM).",
+        "responsibilities": [
+          {
+            "title": "OKE Clusters & Ephemeral Runners (ARC)",
+            "description": "Operate Dev/Prod Oracle OKE clusters (20–30 nodes) hosting Actions Runner Controller pods for Java, .NET, Python, Node.js, and Go workloads alongside OCIR, Redis, and observability tooling."
+          },
+          {
+            "title": "Mobile CI on Orka",
+            "description": "Configure macOS bare-metal virtualized runners via Orka for automated iOS, Android, and Unity build pipelines."
+          },
+          {
+            "title": "Modular GitHub Actions & GitOps",
+            "description": "Build reusable workflows, composite actions, and matrix dispatchers; automate Helm/Kustomize manifest patching reconciled by ArgoCD with Ingress and service mesh routing."
+          },
+          {
+            "title": "Shift-Left AppSec & Supply Chain",
+            "description": "Enforce three-tier SonarQube Quality Gates (Bronze/Silver/Gold) on New Code, Veracode Firewall on Nexus Pro, Cosign image signing, SBOM (Syft/Grype), TruffleHog secret scanning, Trivy, and CrowdStrike."
+          },
+          {
+            "title": "SBAI Compliance, Secrets & Observability",
+            "description": "Automate immutable build logs and checksums for ADM audits; manage ESO/Sealed Secrets/OCI Vault, Backstage, Prometheus/Alertmanager, Loki/OpenSearch, InfluxDB, and Grafana."
+          }
+        ],
+        "quantifiableResults": [
+          "-27% CI cycle time by parallelizing tests, SonarQube analysis, Veracode scans, and Docker builds.",
+          "-60% SonarQube licensed LoC and +70% extraction speed by replacing legacy VM scripts with scheduled InfluxDB workflows and automated temporary project cleanup."
+        ],
+        "tools": [
+          "GitHub Actions",
+          "Kubernetes (OKE)",
+          "OCI / OCIR",
+          "ArgoCD",
+          "Helm",
+          "Kustomize",
+          "ARC",
+          "Orka (macOS CI)",
+          "Ingress Controller",
+          "Istio / Linkerd",
+          "Veracode (SAST/SCA)",
+          "Veracode Firewall",
+          "SonarQube",
+          "Nexus Pro",
+          "Cosign / Sigstore",
+          "SBOM (Syft/Grype)",
+          "TruffleHog",
+          "Trivy",
+          "CrowdStrike",
+          "SBAI Compliance",
+          "External Secrets Operator",
+          "OCI Vault",
+          "Sealed Secrets",
+          "Prometheus",
+          "Loki / OpenSearch",
+          "InfluxDB",
+          "Grafana",
+          "Backstage",
+          "PostgreSQL",
+          "Go",
+          "Python",
+          "Node.js / TypeScript",
+          "Bash"
+        ]
+      },
+      {
+        "id": "exp-magma",
+        "company": "Magma S.r.l.",
+        "client": "Walgreens Boots Alliance (WBA)",
+        "role": "Technical Architect & Tech Project Lead",
+        "period": "03/2021 – 08/2025",
+        "location": "Remote",
+        "domain": "Pharmaceutical supply chain, replenishment, and order routing (9,000+ pharmacies)",
+        "scale": "3,000+ TPS peak throughput",
+        "layers": [
+          "L0",
+          "L1",
+          "L2"
+        ],
+        "narrative": "Designed Cloud Native, event-driven integration architectures on Microsoft Azure supporting supply-chain operations across 9,000+ pharmacies, leading 2 engineering teams (13 developers).",
+        "responsibilities": [
+          {
+            "title": "Multi-Team Technical Leadership",
+            "description": "Led the Java/Spring Boot team (6 devs: shared CloudMessage library, JPA/Hibernate, Cosmos DB connectors, auth) and the C#/.NET team (7 devs: serverless functions, EF Core, middleware, utility frameworks)."
+          },
+          {
+            "title": "Architecture Governance & Distributed Patterns",
+            "description": "Owned reference architectures (CQRS, Event Sourcing, Outbox/Saga), PoCs, delivery roadmaps, Azure Bicep/ARM provisioning, JMeter load testing, and international enterprise audits."
+          },
+          {
+            "title": "Core Decoupling Middlewares",
+            "description": "Architected 3 middlewares from scratch: Service Bus ⇄ EventHub bridge, bidirectional SOAP ⇄ REST conversion layer, and Cosmos DB Change Feed ⇄ Service Bus streaming connector."
+          },
+          {
+            "title": "Runtime Modernization & L3 Escalations",
+            "description": "Executed zero-downtime Blue/Green upgrades (Java 8→11→17, .NET Core 3→6→8) via Azure DevOps Pipelines and led direct L3 escalations with Microsoft Engineering on AKS/JVM and Service Bus SDK defects."
+          }
+        ],
+        "quantifiableResults": [
+          "3,000+ TPS & -30% compute cost by refactoring 23–25 Java/Spring Boot replicas into 19 serverless C#/.NET 8 Isolated Azure Functions (pre-warming and scale-out tuning).",
+          "-10% cluster cost via event-driven KEDA autoscaling on AKS and tuned health probes.",
+          "-15% non-prod cost by adopting Azure Spot Instances for the secondary dev/test environment."
+        ],
+        "tools": [
+          "Microsoft Azure (Functions, Durable Functions, Logic Apps, APIM, AKS)",
+          "Azure Key Vault",
+          "ACR",
+          "Application Insights / Monitor",
+          "Entra ID",
+          "Azure Blob Storage",
+          "Azure Bicep / ARM",
+          "Azure DevOps Pipelines",
+          "Azure Service Bus",
+          "Azure EventHub",
+          "RabbitMQ",
+          "KEDA",
+          "Java (Spring Boot, JPA/Hibernate)",
+          "C# (.NET 8, EF Core)",
+          "gRPC / Protobuf",
+          "OpenAPI / AsyncAPI",
+          "CQRS / Outbox / Saga",
+          "Cosmos DB (Change Feed)",
+          "Microsoft SQL Server",
+          "PostgreSQL",
+          "Redis",
+          "Docker",
+          "Azure Spot Instances",
+          "JMeter",
+          "JUnit / xUnit / Testcontainers",
+          "SonarQube",
+          "FinOps"
+        ]
+      },
+      {
+        "id": "exp-act",
+        "company": "ACT Operations Research IT S.r.l.",
+        "client": "Cod19 (Hospital Emergency Platform)",
+        "role": "Algorithm Engineer",
+        "period": "09/2020 – 02/2021",
+        "location": "Lomazzo (CO), Italy / Remote",
+        "domain": "Healthcare, Operations Research & Emergency Response",
+        "scale": "Regional monitoring and hospital wards",
+        "layers": [
+          "L0"
+        ],
+        "narrative": "Built Python backend services and time-series forecasting models for Cod19, a clinical decision-support platform helping hospitals anticipate Covid-19 ward capacity.",
+        "responsibilities": [
+          {
+            "title": "Predictive Modeling Backend",
+            "description": "Implemented time-series algorithms in Python estimating patient stay durations and ICU saturation peaks alongside clinical and OR teams."
+          },
+          {
+            "title": "REST APIs & Persistence",
+            "description": "Designed REST APIs backed by relational storage (MySQL, SQLite) for structured clinical data ingestion and aggregation."
+          }
+        ],
+        "quantifiableResults": [
+          "Delivered predictive saturation models used by hospital departments during pandemic surge planning."
+        ],
+        "tools": [
+          "Python",
+          "REST APIs",
+          "Time-Series Modeling",
+          "MySQL",
+          "SQLite",
+          "Git"
+        ]
+      },
+      {
+        "id": "exp-unisa",
+        "company": "University of Salerno",
+        "client": "EU Research Grants PICO-E-PRO & PACIB (Dept. of Pharmacy)",
+        "role": "Software & ML Engineer",
+        "period": "07/2019 – 03/2020",
+        "location": "Fisciano (SA), Italy",
+        "domain": "European Applied Research, Deep Learning & Bioinformatics",
+        "scale": "Distributed scientific computing pipelines",
+        "layers": [
+          "L0"
+        ],
+        "narrative": "Contributed to competitive European applied research grants (PICO-E-PRO and PACIB), combining deep learning anomaly detection with distributed asynchronous compute.",
+        "responsibilities": [
+          {
+            "title": "Deep Learning & Computer Vision",
+            "description": "Developed Convolutional Neural Networks (CNN) in Python/TensorFlow for biomedical and industrial anomaly detection."
+          },
+          {
+            "title": "Asynchronous Compute Pipeline",
+            "description": "Engineered a distributed protein panel calculation layer orchestrated through asynchronous message queues for the Department of Pharmacy."
+          }
+        ],
+        "quantifiableResults": [
+          "Parallelized protein biomarker computation via decoupled asynchronous worker queues."
+        ],
+        "tools": [
+          "Python",
+          "TensorFlow / Keras (CNN)",
+          "Message Queues",
+          "Image Processing",
+          "Linux",
+          "Git"
+        ]
+      }
+    ],
+    "starStories": [
+      {
+        "id": "star-a",
+        "code": "Case A",
+        "title": "AKS & Legacy JVM Cgroup Quota Breaking Change",
+        "badge": "Deep Troubleshooting · Kubernetes / JVM Cgroups",
+        "layers": [
+          "L0",
+          "L2"
+        ],
+        "situation": "After a Kubernetes/containerd node upgrade on AKS, legacy Java microservices experienced recurring Out-Of-Memory (OOM) crashes and steep throughput degradation.",
+        "task": "Isolate the root cause on production order-routing AKS workloads serving 9,000+ pharmacies and restore full availability without regressions.",
+        "action": "Profiled JVM memory behavior inside containers and isolated a runtime failure to recognize container cgroup quotas (binding incorrectly to host node capacity and exhausting thread pools). Escalated to Microsoft Engineering (L3), identified the backported runtime fix, and standardized container images with explicit cgroup isolation flags.",
+        "result": "Eliminated OOM crashes immediately, restored predictable memory limits, and safeguarded operations across 9,000+ pharmacies."
+      },
+      {
+        "id": "star-b",
+        "code": "Case B",
+        "title": "Azure Service Bus SDK Metadata Persistence Bug",
+        "badge": "Deep Troubleshooting · Cloud SDK Escalation",
+        "layers": [
+          "L0",
+          "L2"
+        ],
+        "situation": "Under peak message volume on Azure Service Bus, a metadata manipulation routine intermittently dropped custom attributes during apply.",
+        "task": "Determine whether the defect originated in internal middleware code or inside the cloud provider's managed SDK.",
+        "action": "Built a minimal, reproducible PoC in isolation, captured binary network traces, and led formal escalation with Microsoft Engineering proving a client SDK defect.",
+        "result": "Shipped an immediate application-level workaround guaranteeing zero data loss, then aligned cleanly to the vendor patch upon release."
+      }
+    ],
+    "homelab": [
+      {
+        "id": "hl-infra",
+        "title": "Declarative GitOps Homelab Infrastructure",
+        "category": "Proxmox VE · Terraform · Ansible · Komodo",
+        "layers": [
+          "L1",
+          "L2"
+        ],
+        "description": "Four-layer IaC and GitOps stack on Proxmox VE with encrypted secrets and federated SSO.",
+        "highlights": [
+          "Terraform provisioning Cloud-Init Debian VMs, LXC containers, and VirtioFS; containerized Ansible configuring UFW, DOCKER-USER, and Docker Engine.",
+          "Komodo GitOps control plane with ResourceSync, SOPS + Age secrets, Traefik v3, LLDAP + Pocket ID (OIDC SSO), Tailscale/WireGuard, Cloudflare Tunnels, and NFS."
+        ]
+      },
+      {
+        "id": "hl-esphome",
+        "title": "ESPHome Devices Monorepo",
+        "category": "ESP32-S3 · ESP8266 · LVGL 9 · Matrix CI",
+        "layers": [
+          "L0"
+        ],
+        "repo": "https://github.com/pasmimmo/esphome-devices",
+        "repoDisplay": "github.com/pasmimmo/esphome-devices",
+        "description": "Modular ESPHome monorepo with shared packages, ADRs, Super-Linter, TruffleHog, and SonarCloud CI.",
+        "highlights": [
+          "Smart Display (ESP32-S3): LVGL 9 @ 80 MHz SPI DMA, LIFO 10-card carousel, 8-slot widgets, okay_nabu Assist/Gemini voice & TTS, GPIO46 power gating, Passive BLE Proxy.",
+          "Pellet Level Monitor (ESP8266 + VL53L0X ToF): dual-stage anti-dust filter (median + SMA), live flash calibration, kg estimation, and optical fault detection."
+        ]
+      },
+      {
+        "id": "hl-szh",
+        "title": "Smart Zone Heating (HACS)",
+        "category": "Home Assistant · Python · Pytest · SonarCloud",
+        "layers": [
+          "L0",
+          "L1"
+        ],
+        "repo": "https://github.com/pasmimmo/ha-smart-zone-heating",
+        "repoDisplay": "github.com/pasmimmo/ha-smart-zone-heating",
+        "description": "Custom Home Assistant integration orchestrating 1–10 motorized heating zones and a shared heat generator.",
+        "highlights": [
+          "Watt-driven cooldown, timer fallback, manual ignition safety, and dynamic multi-zone preset configuration.",
+          "Automated quality pipeline with Pytest, Ruff, Hassfest, HACS validation, and SonarCloud."
+        ]
+      },
+      {
+        "id": "hl-halo",
+        "title": "Mercusys Halo CLI & Python SDK",
+        "category": "Python 3.11+ · TMP-over-SSH · LuCI HTTPS",
+        "layers": [
+          "L0"
+        ],
+        "repo": "https://github.com/pasmimmo/mercusys-halo-cli",
+        "repoDisplay": "github.com/pasmimmo/mercusys-halo-cli",
+        "description": "Cloud-free local CLI and Python SDK for Mercusys Halo mesh Wi-Fi systems (H85X/H80X/H70X).",
+        "highlights": [
+          "Dual local transports: native TMP-over-SSH (host-key pinning) and LuCI HTTPS (RSA + AES-128-CBC).",
+          "LAN discovery, conflict-safe CSV DHCP reservations (--sync, --dry-run), and WAN/VLAN profile switching."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.Sc. in Computer Science",
+        "institution": "University of Salerno",
+        "period": "2019",
+        "description": "Focused on operating systems, distributed algorithms, and software engineering."
+      }
+    ],
+    "languages": [
+      {
+        "language": "Italian",
+        "level": "Native",
+        "detail": "Mother tongue"
+      },
+      {
+        "language": "English",
+        "level": "Professional Working Proficiency",
+        "detail": "C2 Reading · C1 Writing · B1 Speaking — daily international meetings, technical documentation, and vendor escalations"
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2019",
+        "badge": "FOUNDATION",
+        "icon": "graduation",
+        "title": "B.Sc. Computer Science",
+        "subtitle": "University of Salerno",
+        "targetId": "section-education"
+      },
+      {
+        "year": "2019 – 2020",
+        "badge": "RESEARCH",
+        "icon": "brain",
+        "title": "Deep Learning & ML",
+        "subtitle": "EU Grants · PICO-E-PRO",
+        "targetId": "exp-unisa"
+      },
+      {
+        "year": "2020 – 2021",
+        "badge": "TIME-SERIES",
+        "icon": "activity",
+        "title": "Algorithm Engineer",
+        "subtitle": "Cod19 Platform",
+        "targetId": "exp-act"
+      },
+      {
+        "year": "2021 – 2025",
+        "badge": "CLOUD ARCH",
+        "icon": "cloud",
+        "title": "Technical Architect",
+        "subtitle": "WBA · 13-Dev Lead",
+        "targetId": "exp-magma"
+      },
+      {
+        "year": "2025 – Present",
+        "badge": "PLATFORM",
+        "icon": "shield",
+        "title": "DevSecOps & Platform",
+        "subtitle": "Alten · Sisal (Flutter)",
+        "targetId": "exp-alten"
+      }
+    ],
+    "ui": {
+      "docTitle": "Domenico Pascucci (@pasmimmo) — Technical Architect & DevSecOps Specialist",
+      "skipToContent": "Skip to main content",
+      "heroGreeting": "Hello, I'm",
+      "heroNicknamePrefix": "also known as",
+      "viewInteractive": "Architecture X-Ray",
+      "viewClassic": "Classic CV",
+      "btnContacts": "Contact",
+      "btnPrint": "PDF",
+      "controlsAriaLabel": "Portfolio view and language controls",
+      "contactsPanelTitle": "Direct Contact",
+      "summaryTitle": "Executive & Architectural Summary",
+      "summaryExecutive": "Executive / HR",
+      "summaryTechnical": "Tech Lead / Architect",
+      "milestonesHeading": "Career Milestones",
+      "milestonesSub": "Select a milestone to jump to details",
+      "titleContact": "Contact",
+      "qrTag": "LIVE PORTFOLIO",
+      "qrText": "Scan or open the interactive CV online",
+      "titleSkills": "Skills & Expertise",
+      "skillsTag": "CORE STACK",
+      "titleLanguages": "Languages",
+      "titleEducation": "Education",
+      "titleExperience": "Experience",
+      "labelClient": "CLIENT",
+      "labelTools": "Tools & Technologies",
+      "labelMetrics": "Measured Impact",
+      "labelResponsibilities": "Key Responsibilities",
+      "labelMethodologies": "Methodologies",
+      "xraySectionTitle": "3-Layer Architecture X-Ray",
+      "xraySectionSub": "Interactive inspection from bare-metal OS and runtimes up to distributed cloud platforms.",
+      "xraySelectionLabel": "ACTIVE LAYER:",
+      "xrayDepth": "X-Ray Inspection Depth",
+      "xrayAllLabel": "ALL",
+      "xrayAllBadge": "FULL STACK · 3 LAYERS",
+      "xrayAllHeading": "Complete Architectural Overview",
+      "xrayAllDesc": "Full view across all three layers: bare-metal OS and core runtimes (L0 · Core), delivery automation and shift-left AppSec (L1 · Platform), and distributed cloud orchestration (L2 · Cloud).",
+      "xrayLayerTechHeading": "LAYER TECHNOLOGIES:",
+      "xrayTechTitle": "Layer Technologies & Competencies",
+      "xrayColScope": "Scope",
+      "xrayColContext": "Context",
+      "xrayColValue": "Technical Impact",
+      "xrayRelatedExpTitle": "Related Work Experience",
+      "xrayStarTitle": "Deep Troubleshooting & STAR Cases",
+      "xrayStarSub": "Concrete production incidents and root-cause analyses.",
+      "xraySituation": "Situation",
+      "xrayTask": "Task",
+      "xrayAction": "Action",
+      "xrayResult": "Result",
+      "xrayHomelabTitle": "Homelab & Edge Projects",
+      "btnDetailsShow": "Show Details",
+      "btnDetailsHide": "Hide Details",
+      "xrayEmptyStar": "No STAR troubleshooting case is specific to this layer (select L0 · Core, L2 · Cloud, or ALL).",
+      "xrayEmptyHomelab": "No homelab or edge project is specific to this layer.",
+      "filterContextAll": "All",
+      "filterContextSisal": "Sisal",
+      "filterContextWba": "WBA",
+      "filterContextHomelab": "Homelab & IoT",
+      "techUnit": "Technologies",
+      "printSummaryTitle": "Professional Summary",
+      "printExperienceTitle": "Professional Experience",
+      "printEarlierExpTitle": "Earlier Experience",
+      "printStarTitle": "Key Production Troubleshooting (STAR)",
+      "printSkillsTitle": "Technical Skills",
+      "printProjectsTitle": "Personal Projects, Homelab & IoT",
+      "printEducationLabel": "Education",
+      "printLanguagesLabel": "Languages",
+      "avatarLayer0Aria": "Inspect L0 Core: bare-metal, OS and core runtimes",
+      "avatarLayer1Aria": "Inspect L1 Platform: containers, CI/CD and AppSec",
+      "avatarLayer2Aria": "Inspect L2 Cloud: cloud, orchestration and distributed data",
+      "footerHosted": "Interactive CV & Architecture Portfolio",
+      "skillCategories": [
+        {
+          "title": "Kubernetes, Mesh & GitOps",
+          "icon": "layers",
+          "items": "AKS, OKE, ArgoCD, Helm, Kustomize, KEDA, NGINX/Traefik/Envoy, Istio/Linkerd"
+        },
+        {
+          "title": "CI/CD & IaC",
+          "icon": "rocket",
+          "items": "GitHub Actions, ARC, Orka, Azure DevOps, Drone CI, Terraform, Bicep/ARM"
+        },
+        {
+          "title": "AppSec & Supply Chain",
+          "icon": "shield",
+          "items": "Veracode (SAST/SCA/Firewall), SonarQube, Nexus Pro, Cosign, SBOM, TruffleHog, Trivy, CrowdStrike, SBAI, ESO/Vault/Key Vault"
+        },
+        {
+          "title": "Cloud & Systems",
+          "icon": "cloud",
+          "items": "Azure (Functions, Durable, Logic Apps, APIM, ACR, Entra ID, Monitor), OCI/OCIR, Docker Compose, Proxmox VE, Linux/systemd"
+        },
+        {
+          "title": "Backend, APIs & Edge",
+          "icon": "code",
+          "items": "Java (Spring Boot, JPA), C# (.NET 8, EF Core), Python (Poetry/uv), Node/TS, Go, Bash, gRPC, OpenAPI, ESPHome (MQTT/Zigbee/Matter)"
+        },
+        {
+          "title": "Messaging, Data & Observability",
+          "icon": "database",
+          "items": "Azure Service Bus, EventHub, RabbitMQ, Cosmos DB, PostgreSQL, SQL Server, Redis, Prometheus, Loki/OpenSearch, InfluxDB, Grafana"
+        },
+        {
+          "title": "Architecture, QA & FinOps",
+          "icon": "users",
+          "items": "Technical Architecture, Team Leadership, CQRS/Event Sourcing, Outbox/Saga, JMeter, JUnit/xUnit/Testcontainers, FinOps, Microsoft L3 Escalations"
+        }
+      ]
+    }
+  },
+  "it": {
+    "contact": {
+      "name": "Domenico Pascucci",
+      "nickname": "pasmimmo",
+      "role": "Technical Architect & DevSecOps Specialist",
+      "email": "pasmimmo@gmail.com",
+      "linkedin": "https://linkedin.com/in/pasmimmo/",
+      "linkedinDisplay": "linkedin.com/in/pasmimmo",
+      "github": "https://github.com/pasmimmo",
+      "githubDisplay": "github.com/pasmimmo",
+      "website": "https://pasmimmo.github.io",
+      "websiteDisplay": "pasmimmo.github.io"
+    },
+    "summaries": {
+      "executive": "Technical Architect e DevSecOps Specialist focalizzato su architetture Cloud Native ad alto throughput, CI/CD enterprise, GitOps e sicurezza applicativa shift-left. Ha guidato team di ingegneria fino a 13 sviluppatori, standardizzato pipeline per oltre 4.500 repository e conseguito ottimizzazioni FinOps misurabili (fino al 30% di riduzione dei costi computazionali). Unisce ownership di governance e compliance regolatoria a una profonda competenza backend e di troubleshooting di piattaforma.",
+      "technical": "Profilo ibrido sistemistico, platform e backend con esperienza nella migrazione di carichi monolitici e containerizzati verso architetture serverless ed event-driven su Microsoft Azure e Oracle Cloud (OCI) capaci di sostenere oltre 3.000 TPS. Padronanza di Kubernetes in produzione (AKS, OKE), service mesh, flotte di runner effimeri (ARC), GitOps dichiarativo (ArgoCD, Helm, Kustomize), IaC (Terraform, Azure Bicep/ARM), osservabilità (Prometheus, Loki/OpenSearch, Grafana) e supply-chain security (Veracode, SonarQube, Cosign, SBOM, TruffleHog, Trivy). Solido debugging di basso livello su Linux/systemd (strace, perf, tcpdump, ss), cgroups e firmware ESP32 bare-metal."
+    },
+    "layers": {
+      "L0": {
+        "id": "layer-0",
+        "code": "L0",
+        "name": "L0 · Core",
+        "subtitle": "Bare-Metal, OS & Runtime Core",
+        "concept": "Sistemi operativi, diagnostica Linux/systemd, runtime backend, contratti API, networking a basso livello e firmware edge embedded.",
+        "metrics": [
+          "3.000+ TPS e -30% costi computazionali con migrazione Java → Azure Functions (.NET 8 Isolated)",
+          "SPI DMA a 80 MHz per UI LVGL 9 a 30 FPS (ESP32-S3)",
+          "-20 mA in idle tramite audio power gating hardware (GPIO46)"
+        ],
+        "technologies": [
+          {
+            "name": "Linux Kernel, Systemd & Diagnostica OS",
+            "scope": "Quote risorse, cgroups v1/v2, servizi systemd, strace, perf, tcpdump, ss",
+            "context": "Cluster AKS / OKE, VM Linux, nodi runner CI",
+            "value": "Risolto disallineamento tra quote cgroups del container e JVM, azzerando i crash OOM ricorrenti sui workload Java su AKS",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "Java (8 → 11 → 17) & Spring Boot",
+            "scope": "Microservizi, Spring Data JPA/Hibernate, Maven/Gradle, JUnit/Mockito/Testcontainers",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "Standardizzata libreria CloudMessage ed eseguiti upgrade runtime a zero downtime",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "C# / .NET 8 (Isolated Worker Model)",
+            "scope": "Microservizi serverless, Entity Framework Core, NuGet, xUnit/NUnit",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "3.000+ TPS sostenuti e -30% costi computazionali migrando 23–25 repliche Java/Spring Boot verso 19 Azure Functions serverless C#/.NET 8 Isolated",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "Python (Poetry & uv)",
+            "scope": "Serie temporali predittive, deep learning (CNN) e automazione di piattaforma",
+            "context": "ACT Operations Research (Cod19), Università di Salerno, Sisal",
+            "value": "Modelli di saturazione reparti ospedalieri e utility rapide di telemetria/KPI",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "Node.js & TypeScript",
+            "scope": "Tooling di automazione piattaforma, helper CI e microservizi di supporto",
+            "context": "Sisal (Flutter SEA), Ingegneria di Piattaforma",
+            "value": "Scripting cross-team e tooling web/API integrati nelle pipeline multi-stack",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "Go & Bash",
+            "scope": "CLI di piattaforma, micro-utility e scripting CI/CD",
+            "context": "Sisal (Flutter SEA), Ingegneria di Piattaforma",
+            "value": "Aggregazione metriche di codice leggera e automazione build a basso overhead",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "gRPC / Protobuf & Contratti API",
+            "scope": "RPC ad alta efficienza e specifiche OpenAPI, Swagger e AsyncAPI",
+            "context": "Walgreens Boots Alliance (WBA), Sisal",
+            "value": "Integrazione contract-first rigorosa tra servizi sincroni ed event-driven",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "ESPHome & Protocolli Home Assistant",
+            "scope": "Firmware bare-metal ESP32-S3, MQTT, Zigbee, Z-Wave, Matter",
+            "context": "esphome-devices, ha-smart-zone-heating, Homelab IoT",
+            "value": "UI circolare LVGL 9 a 30 FPS via SPI DMA 80 MHz, carosello LIFO, voce/TTS Assist, filtro ToF VL53L0X e integrazione smart home locale",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "Tailscale (WireGuard)",
+            "scope": "Networking mesh point-to-point cifrato zero-trust",
+            "context": "Homelab & Gestione Remota",
+            "value": "Amministrazione remota sicura senza alcuna porta esposta su WAN",
+            "layers": [
+              "L0"
+            ]
+          },
+          {
+            "name": "NFS",
+            "scope": "Storage di rete condiviso per carichi virtualizzati",
+            "context": "Homelab Proxmox & NAS dedicato",
+            "value": "Volumi persistenti per backup e dati container",
+            "layers": [
+              "L0"
+            ]
+          }
+        ]
+      },
+      "L1": {
+        "id": "layer-1",
+        "code": "L1",
+        "name": "L1 · Platform",
+        "subtitle": "Container, CI/CD, AppSec & Quality",
+        "concept": "Automazione delivery, orchestrazione container, sicurezza supply chain, secret scanning, osservabilità e test di carico.",
+        "metrics": [
+          "4.500+ repository governati da pipeline riusabili",
+          "-27% tempo ciclo CI tramite parallelizzazione",
+          "-60% LoC SonarQube e +70% velocità di estrazione metriche"
+        ],
+        "technologies": [
+          {
+            "name": "Docker & Docker Compose",
+            "scope": "Build multi-stage, caching dei layer, hardening e orchestrazione multi-container",
+            "context": "Sisal, WBA, Homelab",
+            "value": "Immagini minimali OCI-compliant e stack self-hosted riproducibili",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Proxmox VE (Hypervisor, VM & LXC)",
+            "scope": "Virtualizzazione bare-metal Type-1 e isolamento container LXC",
+            "context": "Infrastruttura Homelab",
+            "value": "Carichi virtualizzati segmentati e affidabili gestiti con Terraform",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Actions Runner Controller (ARC)",
+            "scope": "Runner GitHub Actions effimeri autoscalanti su Kubernetes",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Isolamento multi-stack (Java, .NET, Python, Node.js, Go) e capacità di build elastica",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Orka (macOS Bare-Metal Mobile CI)",
+            "scope": "Virtualizzazione bare-metal Apple per runner mobile",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Pipeline CI dedicate per build iOS, Android e asset Unity",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "GitHub Actions (Reusable & Composite)",
+            "scope": "Framework CI modulare per oltre 4.500 repository enterprise",
+            "context": "Sisal (Flutter SEA)",
+            "value": "-27% tempo ciclo CI grazie a test, scansioni e build Docker in parallelo",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Azure DevOps Pipelines & Drone CI",
+            "scope": "Pipeline CI/CD multi-piattaforma, release gate e automazione rilasci",
+            "context": "Walgreens Boots Alliance (WBA), Progetti Precedenti",
+            "value": "Flussi coerenti di build, test e rilascio Blue/Green su più piattaforme cloud",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "SonarQube (Quality Gates)",
+            "scope": "Gate bloccanti a 3 livelli (Bronze/Silver/Gold) su New Code",
+            "context": "Sisal (Flutter SEA)",
+            "value": "-60% LoC licenziate e +70% velocità migrando le metriche su workflow schedulati InfluxDB",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Veracode (SAST & SCA)",
+            "scope": "Analisi statica del codice e controllo vulnerabilità delle dipendenze",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Rilevamento shift-left delle CVE con blocco merge sui branch protetti",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Veracode Firewall & Nexus Pro",
+            "scope": "Proxy supply-chain per Maven, npm, NuGet, PyPI e Docker",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Blocco preventivo di dipendenze upstream malevole o con vulnerabilità critiche",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Supply Chain, Segreti & Sicurezza Runtime",
+            "scope": "Firma Cosign/Sigstore, SBOM (Syft/Grype), TruffleHog secret scanning, Trivy, CrowdStrike",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Integrità end-to-end degli artefatti, prevenzione leak segreti e difesa container",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Compliance Regolatoria SBAI (ADM)",
+            "scope": "Automazione Supervised Build and Install e tracciabilità artefatti",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Log di build immutabili e checksum crittografici per gli audit del regolatore",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Stack Osservabilità",
+            "scope": "Prometheus, Alertmanager, Loki, ELK/OpenSearch, InfluxDB e Grafana",
+            "context": "Sisal (Flutter SEA), Operazioni di Piattaforma",
+            "value": "Metriche unificate, log aggregation, alerting e dashboard KPI per 4.500+ repo",
+            "layers": [
+              "L1"
+            ]
+          },
+          {
+            "name": "Backstage (IDP) & Test di Carico (JMeter)",
+            "scope": "Internal Developer Portal, service catalog e test di carico JMeter",
+            "context": "Sisal (Flutter SEA), WBA",
+            "value": "Discovery standardizzata dei servizi e validazione ripetibile del throughput pre-rilascio",
+            "layers": [
+              "L1"
+            ]
+          }
+        ]
+      },
+      "L2": {
+        "id": "layer-2",
+        "code": "L2",
+        "name": "L2 · Cloud",
+        "subtitle": "Cloud, Orchestrazione, IaC & Dati",
+        "concept": "Kubernetes multi-cloud, service mesh, Infrastructure as Code, GitOps, event streaming, database distribuiti e ingress zero-trust.",
+        "metrics": [
+          "3.000+ TPS di picco instradati su Azure Service Bus",
+          "3 middleware core di disaccoppiamento e conversione protocollo",
+          "-10% costi cluster con KEDA e -15% non-prod con Spot Instances"
+        ],
+        "technologies": [
+          {
+            "name": "Kubernetes (AKS & OKE, 20–30 nodi)",
+            "scope": "Orchestrazione container di produzione su Azure e OCI",
+            "context": "Sisal (Flutter SEA), Walgreens Boots Alliance (WBA)",
+            "value": "Cluster ad alta disponibilità con rolling update a zero downtime",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Networking Kubernetes & Service Mesh",
+            "scope": "NGINX Ingress, Traefik, Envoy, Istio/Linkerd, Caddy, HAProxy",
+            "context": "Sisal (Flutter SEA), WBA, Homelab",
+            "value": "Routing resiliente del traffico, mTLS tra servizi e reverse proxy perimetrale",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "GitOps (ArgoCD, Helm, Kustomize)",
+            "scope": "Delivery continuo dichiarativo riconciliato da Git",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Patch automatiche dei manifest generate in CI e riconciliazione continua",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Infrastructure as Code",
+            "scope": "Terraform (Homelab), Azure Bicep e ARM Templates",
+            "context": "Infrastruttura Homelab, Walgreens Boots Alliance (WBA)",
+            "value": "Provisioning dichiarativo, versionato e ripetibile tra cloud e bare-metal",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "KEDA (Event-Driven Autoscaling)",
+            "scope": "Scaling orizzontale pod guidato dalla profondità code Service Bus",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "-10% costi infrastrutturali di cluster tramite autoscaling su domanda reale",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Piattaforma Microsoft Azure",
+            "scope": "Functions, Durable Functions, Logic Apps, APIM, AKS, ACR, Monitor/App Insights, Entra ID, Blob Storage, Spot",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "-15% costi non-prod con Spot Instances, managed identities e governance API/serverless",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Oracle Cloud Infrastructure (OCI, OKE, OCIR)",
+            "scope": "Infrastruttura cloud enterprise per cluster Kubernetes, runner CI e registry immagini",
+            "context": "Sisal (Flutter SEA)",
+            "value": "Elevata capacità computazionale e distribuzione privata immagini OCI per migliaia di pipeline",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Gestione Segreti",
+            "scope": "External Secrets Operator (ESO), Sealed Secrets, Azure Key Vault, OCI Vault",
+            "context": "Sisal (Flutter SEA), Walgreens Boots Alliance (WBA)",
+            "value": "Sincronizzazione cifrata GitOps-safe decifrata esclusivamente nei runtime autorizzati",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Cosmos DB & Change Feed",
+            "scope": "Database NoSQL distribuito con streaming reattivo delle mutazioni",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "Pattern Change Feed ⇄ Service Bus che disaccoppia persistenza ed eventi",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Azure Service Bus (3.000+ TPS)",
+            "scope": "Broker enterprise con sessioni FIFO e code transazionali",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "Spina dorsale transazionale di instradamento ordini per oltre 9.000 farmacie con picchi superiori a 3.000 TPS",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Azure EventHub & RabbitMQ",
+            "scope": "Streaming eventi ad alto volume e brokering AMQP flessibile",
+            "context": "Walgreens Boots Alliance (WBA)",
+            "value": "Bridge Service Bus ⇄ EventHub e disaccoppiamento asincrono tra domini enterprise",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "PostgreSQL, Microsoft SQL Server & Redis",
+            "scope": "Persistenza relazionale affiancata da caching distribuito in-memory",
+            "context": "Sisal, WBA",
+            "value": "Database transazionali durevoli affiancati da cache Redis sotto il millisecondo",
+            "layers": [
+              "L2"
+            ]
+          },
+          {
+            "name": "Cloudflare Tunnels (Zero-Trust)",
+            "scope": "Tunnel TLS in uscita autenticati senza port forwarding in ingresso",
+            "context": "Infrastruttura Homelab",
+            "value": "Esposizione TLS end-to-end con protezione edge automatica",
+            "layers": [
+              "L2"
+            ]
+          }
+        ]
+      }
+    },
+    "experiences": [
+      {
+        "id": "exp-alten",
+        "company": "Alten Italia",
+        "client": "Sisal (Flutter SEA)",
+        "role": "DevSecOps & Platform Engineer",
+        "period": "08/2025 – Presente",
+        "location": "Remoto / Milano",
+        "domain": "Gaming ad alto traffico, scommesse, mercati regolamentati ADM",
+        "scale": "4.500+ repository su GitHub Enterprise · 20–30 nodi OKE",
+        "layers": [
+          "L0",
+          "L1",
+          "L2"
+        ],
+        "narrative": "Ingegneria di piattaforma e governance shift-left per un'organizzazione GitHub Enterprise con oltre 4.500 repository nel settore gaming regolamentato ADM.",
+        "responsibilities": [
+          {
+            "title": "Cluster OKE & Runner Effimeri (ARC)",
+            "description": "Gestione dei cluster Oracle OKE Dev/Prod (20–30 nodi) dedicati a pod Actions Runner Controller per workload Java, .NET, Python, Node.js e Go insieme a OCIR, Redis e tool di osservabilità."
+          },
+          {
+            "title": "Mobile CI su Orka",
+            "description": "Configurazione di runner macOS virtualizzati su bare-metal Orka per pipeline automatizzate iOS, Android e Unity."
+          },
+          {
+            "title": "GitHub Actions Modulare & GitOps",
+            "description": "Sviluppo di reusable workflow, composite action e matrici di dispatch; patching automatico dei manifest Helm/Kustomize riconciliati via ArgoCD con Ingress e service mesh."
+          },
+          {
+            "title": "AppSec Shift-Left & Supply Chain",
+            "description": "Applicazione di Quality Gate SonarQube a 3 livelli (Bronze/Silver/Gold) su New Code, Veracode Firewall su Nexus Pro, firma Cosign, SBOM (Syft/Grype), TruffleHog, Trivy e CrowdStrike."
+          },
+          {
+            "title": "Compliance SBAI, Segreti & Osservabilità",
+            "description": "Automazione di log immutabili e checksum per gli audit ADM; gestione ESO/Sealed Secrets/OCI Vault, Backstage, Prometheus/Alertmanager, Loki/OpenSearch, InfluxDB e Grafana."
+          }
+        ],
+        "quantifiableResults": [
+          "-27% tempo ciclo CI parallelizzando test, analisi SonarQube, scansioni Veracode e build Docker.",
+          "-60% LoC licenziate SonarQube e +70% velocità di estrazione sostituendo vecchi script su VM con workflow schedulati su InfluxDB e dismissione automatica dei progetti temporanei."
+        ],
+        "tools": [
+          "GitHub Actions",
+          "Kubernetes (OKE)",
+          "OCI / OCIR",
+          "ArgoCD",
+          "Helm",
+          "Kustomize",
+          "ARC",
+          "Orka (macOS CI)",
+          "Ingress Controller",
+          "Istio / Linkerd",
+          "Veracode (SAST/SCA)",
+          "Veracode Firewall",
+          "SonarQube",
+          "Nexus Pro",
+          "Cosign / Sigstore",
+          "SBOM (Syft/Grype)",
+          "TruffleHog",
+          "Trivy",
+          "CrowdStrike",
+          "Compliance SBAI",
+          "External Secrets Operator",
+          "OCI Vault",
+          "Sealed Secrets",
+          "Prometheus",
+          "Loki / OpenSearch",
+          "InfluxDB",
+          "Grafana",
+          "Backstage",
+          "PostgreSQL",
+          "Go",
+          "Python",
+          "Node.js / TypeScript",
+          "Bash"
+        ]
+      },
+      {
+        "id": "exp-magma",
+        "company": "Magma S.r.l.",
+        "client": "Walgreens Boots Alliance (WBA)",
+        "role": "Technical Architect & Tech Project Lead",
+        "period": "03/2021 – 08/2025",
+        "location": "Remoto",
+        "domain": "Supply chain farmaceutica, replenishment e instradamento ordini (9.000+ farmacie)",
+        "scale": "Throughput di picco di oltre 3.000 TPS",
+        "layers": [
+          "L0",
+          "L1",
+          "L2"
+        ],
+        "narrative": "Progettazione di architetture Cloud Native event-driven su Microsoft Azure a supporto della supply chain di oltre 9.000 farmacie, guidando 2 team ingegneristici (13 sviluppatori).",
+        "responsibilities": [
+          {
+            "title": "Leadership Tecnica Multi-Team",
+            "description": "Coordinamento del team Java/Spring Boot (6 dev: libreria condivisa CloudMessage, JPA/Hibernate, connettori Cosmos DB, autenticazione) e del team C#/.NET (7 dev: funzioni serverless, EF Core, middleware, framework utility)."
+          },
+          {
+            "title": "Governance Architetturale & Pattern Distribuiti",
+            "description": "Ownership di architetture di riferimento (CQRS, Event Sourcing, Outbox/Saga), PoC, roadmap di delivery, provisioning Azure Bicep/ARM, test di carico JMeter e audit enterprise internazionali."
+          },
+          {
+            "title": "Middleware Core di Disaccoppiamento",
+            "description": "Architettura e rilascio da zero di 3 middleware: bridge Service Bus ⇄ EventHub, conversione bidirezionale SOAP ⇄ REST e connettore reattivo Cosmos DB Change Feed ⇄ Service Bus."
+          },
+          {
+            "title": "Modernizzazione Runtime & Escalation L3",
+            "description": "Upgrade Blue/Green a zero downtime (Java 8→11→17, .NET Core 3→6→8) via Azure DevOps Pipelines ed escalation tecniche L3 dirette verso Microsoft Engineering su difetti AKS/JVM e SDK Service Bus."
+          }
+        ],
+        "quantifiableResults": [
+          "3.000+ TPS e -30% costi computazionali migrando 23–25 repliche Java/Spring Boot verso 19 Azure Functions serverless C#/.NET 8 Isolated (pre-warming e tuning scale-out).",
+          "-10% costi cluster grazie ad autoscaling event-driven KEDA su AKS e taratura dei probe di salute.",
+          "-15% costi ambienti non-prod tramite adozione di Azure Spot Instances per il secondo ambiente dev/test."
+        ],
+        "tools": [
+          "Microsoft Azure (Functions, Durable Functions, Logic Apps, APIM, AKS)",
+          "Azure Key Vault",
+          "ACR",
+          "Application Insights / Monitor",
+          "Entra ID",
+          "Azure Blob Storage",
+          "Azure Bicep / ARM",
+          "Azure DevOps Pipelines",
+          "Azure Service Bus",
+          "Azure EventHub",
+          "RabbitMQ",
+          "KEDA",
+          "Java (Spring Boot, JPA/Hibernate)",
+          "C# (.NET 8, EF Core)",
+          "gRPC / Protobuf",
+          "OpenAPI / AsyncAPI",
+          "CQRS / Outbox / Saga",
+          "Cosmos DB (Change Feed)",
+          "Microsoft SQL Server",
+          "PostgreSQL",
+          "Redis",
+          "Docker",
+          "Azure Spot Instances",
+          "JMeter",
+          "JUnit / xUnit / Testcontainers",
+          "SonarQube",
+          "FinOps"
+        ]
+      },
+      {
+        "id": "exp-act",
+        "company": "ACT Operations Research IT S.r.l.",
+        "client": "Cod19 (Piattaforma Ospedaliera Emergenza)",
+        "role": "Algorithm Engineer",
+        "period": "09/2020 – 02/2021",
+        "location": "Lomazzo (CO) / Remoto",
+        "domain": "Sanità, Ricerca Operativa & Gestione Emergenze",
+        "scale": "Monitoraggio regionale e reparti ospedalieri",
+        "layers": [
+          "L0"
+        ],
+        "narrative": "Sviluppo di servizi backend in Python e modelli predittivi su serie temporali per Cod19, piattaforma di supporto decisionale per anticipare la saturazione dei reparti Covid-19.",
+        "responsibilities": [
+          {
+            "title": "Backend di Modellazione Predittiva",
+            "description": "Implementazione di algoritmi time-series in Python per stimare la durata delle degenze e i picchi di terapia intensiva con medici e ricercatori operativi."
+          },
+          {
+            "title": "REST API & Persistenza",
+            "description": "Progettazione di REST API supportate da database relazionali (MySQL, SQLite) per ingestione e aggregazione dei dati clinici."
+          }
+        ],
+        "quantifiableResults": [
+          "Rilascio di modelli predittivi adottati dai reparti ospedalieri per pianificare i picchi di saturazione."
+        ],
+        "tools": [
+          "Python",
+          "REST API",
+          "Serie Temporali",
+          "MySQL",
+          "SQLite",
+          "Git"
+        ]
+      },
+      {
+        "id": "exp-unisa",
+        "company": "Università degli Studi di Salerno",
+        "client": "Bandi Europei PICO-E-PRO & PACIB (Dip. Farmacia)",
+        "role": "Software & ML Engineer",
+        "period": "07/2019 – 03/2020",
+        "location": "Fisciano (SA)",
+        "domain": "Ricerca Applicata Europea, Deep Learning & Bioinformatica",
+        "scale": "Pipeline distribuite di calcolo scientifico",
+        "layers": [
+          "L0"
+        ],
+        "narrative": "Contributo a bandi europei competitivi di ricerca applicata (PICO-E-PRO e PACIB), unendo deep learning per analisi anomalie e calcolo distribuito asincrono.",
+        "responsibilities": [
+          {
+            "title": "Deep Learning & Visione Artificiale",
+            "description": "Sviluppo di reti neurali convoluzionali (CNN) in Python/TensorFlow per il rilevamento di anomalie biomediche e industriali."
+          },
+          {
+            "title": "Pipeline di Calcolo Asincrona",
+            "description": "Progettazione di un layer distribuito per il calcolo di pannelli proteici orchestrato tramite code asincrone per il Dipartimento di Farmacia."
+          }
+        ],
+        "quantifiableResults": [
+          "Parallelizzazione del calcolo di biomarcatori proteici tramite code asincrone disaccoppiate."
+        ],
+        "tools": [
+          "Python",
+          "TensorFlow / Keras (CNN)",
+          "Code Asincrone",
+          "Elaborazione Immagini",
+          "Linux",
+          "Git"
+        ]
+      }
+    ],
+    "starStories": [
+      {
+        "id": "star-a",
+        "code": "Caso A",
+        "title": "Breaking Change Quote Cgroups su AKS & JVM Legacy",
+        "badge": "Troubleshooting Avanzato · Kubernetes / Cgroups JVM",
+        "layers": [
+          "L0",
+          "L2"
+        ],
+        "situation": "Dopo un aggiornamento dei nodi Kubernetes/containerd su AKS, alcuni microservizi Java legacy hanno subito crash OOM ricorrenti e forte calo di throughput.",
+        "task": "Isolare la causa radice sui carichi di produzione AKS a supporto di oltre 9.000 farmacie e ripristinare la piena disponibilità senza regressioni.",
+        "action": "Analizzato il comportamento di memoria della JVM in container, isolando il mancato riconoscimento delle quote cgroups (vincolo errato alle risorse globali del nodo host e saturazione thread pool). Avviata escalation L3 con Microsoft Engineering, individuato il runtime con backport correttivo e standardizzate le immagini con flag espliciti di isolamento cgroups.",
+        "result": "Azzeramento immediato dei crash OOM, ripristino di soglie di memoria prevedibili e continuità operativa per oltre 9.000 farmacie."
+      },
+      {
+        "id": "star-b",
+        "code": "Caso B",
+        "title": "Bug di Persistenza Metadati nell'SDK Azure Service Bus",
+        "badge": "Troubleshooting Avanzato · Escalation SDK Cloud",
+        "layers": [
+          "L0",
+          "L2"
+        ],
+        "situation": "Durante i picchi di traffico su Azure Service Bus, una routine di manipolazione metadati perdeva intermittentemente alcuni attributi custom in fase di apply.",
+        "task": "Determinare se il difetto dipendesse dal middleware interno o dall'SDK gestito dal cloud provider.",
+        "action": "Realizzato un PoC minimale e riproducibile in isolamento, acquisite le tracce binarie di rete e guidata l'escalation formale verso Microsoft Engineering dimostrando il bug del client SDK.",
+        "result": "Rilascio immediato di un workaround applicativo a zero perdita dati e successivo allineamento definitivo alla patch ufficiale del vendor."
+      }
+    ],
+    "homelab": [
+      {
+        "id": "hl-infra",
+        "title": "Infrastruttura Homelab GitOps Dichiarativa",
+        "category": "Proxmox VE · Terraform · Ansible · Komodo",
+        "layers": [
+          "L1",
+          "L2"
+        ],
+        "description": "Stack IaC e GitOps su 4 livelli sopra Proxmox VE con segreti cifrati e SSO federato.",
+        "highlights": [
+          "Terraform per VM Debian Cloud-Init, container LXC e VirtioFS; Ansible containerizzato per UFW, DOCKER-USER e Docker Engine.",
+          "Control plane GitOps Komodo con ResourceSync, segreti SOPS + Age, Traefik v3, LLDAP + Pocket ID (OIDC SSO), Tailscale/WireGuard, Cloudflare Tunnels e NFS."
+        ]
+      },
+      {
+        "id": "hl-esphome",
+        "title": "ESPHome Devices Monorepo",
+        "category": "ESP32-S3 · ESP8266 · LVGL 9 · Matrix CI",
+        "layers": [
+          "L0"
+        ],
+        "repo": "https://github.com/pasmimmo/esphome-devices",
+        "repoDisplay": "github.com/pasmimmo/esphome-devices",
+        "description": "Monorepo ESPHome modulare con package condivisi, ADR, Super-Linter, TruffleHog e SonarCloud CI.",
+        "highlights": [
+          "Smart Display (ESP32-S3): LVGL 9 @ 80 MHz SPI DMA, carosello LIFO 10 card, 8 widget, voce okay_nabu Assist/Gemini e TTS, power gating GPIO46, Passive BLE Proxy.",
+          "Pellet Level Monitor (ESP8266 + VL53L0X ToF): filtro anti-polvere a doppio stadio (mediana + SMA), calibrazione flash live, stima kg e rilevamento guasti ottici."
+        ]
+      },
+      {
+        "id": "hl-szh",
+        "title": "Smart Zone Heating (HACS)",
+        "category": "Home Assistant · Python · Pytest · SonarCloud",
+        "layers": [
+          "L0",
+          "L1"
+        ],
+        "repo": "https://github.com/pasmimmo/ha-smart-zone-heating",
+        "repoDisplay": "github.com/pasmimmo/ha-smart-zone-heating",
+        "description": "Integrazione custom Home Assistant per orchestrare 1–10 zone con valvole motorizzate e generatore comune.",
+        "highlights": [
+          "Cooldown guidato dai Watt, fallback a timer, sicurezza accensione manuale e preset multi-zona dinamici.",
+          "Pipeline automatica con Pytest, Ruff, Hassfest, validazione HACS e SonarCloud."
+        ]
+      },
+      {
+        "id": "hl-halo",
+        "title": "Mercusys Halo CLI & Python SDK",
+        "category": "Python 3.11+ · TMP-over-SSH · LuCI HTTPS",
+        "layers": [
+          "L0"
+        ],
+        "repo": "https://github.com/pasmimmo/mercusys-halo-cli",
+        "repoDisplay": "github.com/pasmimmo/mercusys-halo-cli",
+        "description": "CLI locale e SDK Python cloud-free per sistemi mesh Wi-Fi Mercusys Halo (H85X/H80X/H70X).",
+        "highlights": [
+          "Doppio trasporto locale: TMP-over-SSH nativo (host-key pinning) e LuCI HTTPS (RSA + AES-128-CBC).",
+          "Discovery LAN, prenotazioni DHCP CSV conflict-safe (--sync, --dry-run) e switch profili WAN/VLAN."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "degree": "Laurea in Informatica",
+        "institution": "Università degli Studi di Salerno",
+        "period": "2019",
+        "description": "Approfondimenti su sistemi operativi, algoritmi distribuiti e ingegneria del software."
+      }
+    ],
+    "languages": [
+      {
+        "language": "Italiano",
+        "level": "Madrelingua",
+        "detail": "Lingua nativa"
+      },
+      {
+        "language": "Inglese",
+        "level": "Livello Professionale Tecnico",
+        "detail": "Lettura C2 · Scrittura C1 · Parlato B1 — meeting internazionali quotidiani, documentazione tecnica e vendor escalation"
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2019",
+        "badge": "BASE",
+        "icon": "graduation",
+        "title": "Laurea in Informatica",
+        "subtitle": "Università di Salerno",
+        "targetId": "section-education"
+      },
+      {
+        "year": "2019 – 2020",
+        "badge": "RICERCA",
+        "icon": "brain",
+        "title": "Deep Learning & ML",
+        "subtitle": "Bandi UE · PICO-E-PRO",
+        "targetId": "exp-unisa"
+      },
+      {
+        "year": "2020 – 2021",
+        "badge": "TIME-SERIES",
+        "icon": "activity",
+        "title": "Algorithm Engineer",
+        "subtitle": "Piattaforma Cod19",
+        "targetId": "exp-act"
+      },
+      {
+        "year": "2021 – 2025",
+        "badge": "CLOUD ARCH",
+        "icon": "cloud",
+        "title": "Technical Architect",
+        "subtitle": "WBA · Lead 13 dev",
+        "targetId": "exp-magma"
+      },
+      {
+        "year": "2025 – Presente",
+        "badge": "PLATFORM",
+        "icon": "shield",
+        "title": "DevSecOps & Platform",
+        "subtitle": "Alten · Sisal (Flutter)",
+        "targetId": "exp-alten"
+      }
+    ],
+    "ui": {
+      "docTitle": "Domenico Pascucci (@pasmimmo) — Technical Architect & DevSecOps Specialist",
+      "skipToContent": "Vai al contenuto principale",
+      "heroGreeting": "Ciao, sono",
+      "heroNicknamePrefix": "o semplicemente",
+      "viewInteractive": "Architettura X-Ray",
+      "viewClassic": "CV Classico",
+      "btnContacts": "Contatti",
+      "btnPrint": "PDF",
+      "controlsAriaLabel": "Controlli vista e lingua del portfolio",
+      "contactsPanelTitle": "Contatti Diretti",
+      "summaryTitle": "Profilo & Sintesi Architetturale",
+      "summaryExecutive": "Executive / HR",
+      "summaryTechnical": "Tech Lead / Architetto",
+      "milestonesHeading": "Tappe Chiave di Carriera",
+      "milestonesSub": "Seleziona una tappa per andare ai dettagli",
+      "titleContact": "Contatti",
+      "qrTag": "PORTFOLIO LIVE",
+      "qrText": "Scansiona o apri il CV interattivo online",
+      "titleSkills": "Competenze Tecniche",
+      "skillsTag": "STACK PRINCIPALE",
+      "titleLanguages": "Lingue",
+      "titleEducation": "Formazione",
+      "titleExperience": "Esperienza",
+      "labelClient": "CLIENTE",
+      "labelTools": "Strumenti & Tecnologie",
+      "labelMetrics": "Impatto Misurato",
+      "labelResponsibilities": "Responsabilità Chiave",
+      "labelMethodologies": "Metodologie",
+      "xraySectionTitle": "Architettura a 3 Livelli — X-Ray",
+      "xraySectionSub": "Ispezione interattiva da OS bare-metal e runtime fino alle piattaforme cloud distribuite.",
+      "xraySelectionLabel": "LIVELLO ATTIVO:",
+      "xrayDepth": "Profondità Ispezione X-Ray",
+      "xrayAllLabel": "TUTTI",
+      "xrayAllBadge": "STACK COMPLETO · 3 LIVELLI",
+      "xrayAllHeading": "Visione Architetturale Completa",
+      "xrayAllDesc": "Vista integrale sui tre livelli: OS bare-metal e runtime core (L0 · Core), automazione delivery e AppSec shift-left (L1 · Platform), orchestrazione cloud distribuita (L2 · Cloud).",
+      "xrayLayerTechHeading": "TECNOLOGIE DEL LIVELLO:",
+      "xrayTechTitle": "Tecnologie & Competenze del Livello",
+      "xrayColScope": "Ambito",
+      "xrayColContext": "Contesto",
+      "xrayColValue": "Impatto Tecnico",
+      "xrayRelatedExpTitle": "Esperienze Lavorative Collegate",
+      "xrayStarTitle": "Troubleshooting Avanzato & Casi STAR",
+      "xrayStarSub": "Incidenti di produzione concreti e analisi delle cause radice.",
+      "xraySituation": "Situazione",
+      "xrayTask": "Obiettivo",
+      "xrayAction": "Azione",
+      "xrayResult": "Risultato",
+      "xrayHomelabTitle": "Homelab & Progetti Edge",
+      "btnDetailsShow": "Mostra Dettagli",
+      "btnDetailsHide": "Nascondi Dettagli",
+      "xrayEmptyStar": "Nessun caso STAR specifico per questo livello (seleziona L0 · Core, L2 · Cloud o TUTTI).",
+      "xrayEmptyHomelab": "Nessun progetto homelab o edge specifico per questo livello.",
+      "filterContextAll": "Tutti",
+      "filterContextSisal": "Sisal",
+      "filterContextWba": "WBA",
+      "filterContextHomelab": "Homelab & IoT",
+      "techUnit": "Tecnologie",
+      "printSummaryTitle": "Profilo Professionale",
+      "printExperienceTitle": "Esperienza Professionale",
+      "printEarlierExpTitle": "Esperienze Precedenti",
+      "printStarTitle": "Troubleshooting di Produzione (STAR)",
+      "printSkillsTitle": "Competenze Tecniche",
+      "printProjectsTitle": "Progetti Personali, Homelab & IoT",
+      "printEducationLabel": "Formazione",
+      "printLanguagesLabel": "Lingue",
+      "avatarLayer0Aria": "Ispeziona L0 Core: bare-metal, OS e runtime core",
+      "avatarLayer1Aria": "Ispeziona L1 Platform: container, CI/CD e AppSec",
+      "avatarLayer2Aria": "Ispeziona L2 Cloud: cloud, orchestrazione e dati distribuiti",
+      "footerHosted": "CV Interattivo & Portfolio Architetturale",
+      "skillCategories": [
+        {
+          "title": "Kubernetes, Mesh & GitOps",
+          "icon": "layers",
+          "items": "AKS, OKE, ArgoCD, Helm, Kustomize, KEDA, NGINX/Traefik/Envoy, Istio/Linkerd"
+        },
+        {
+          "title": "CI/CD & IaC",
+          "icon": "rocket",
+          "items": "GitHub Actions, ARC, Orka, Azure DevOps, Drone CI, Terraform, Bicep/ARM"
+        },
+        {
+          "title": "AppSec & Supply Chain",
+          "icon": "shield",
+          "items": "Veracode (SAST/SCA/Firewall), SonarQube, Nexus Pro, Cosign, SBOM, TruffleHog, Trivy, CrowdStrike, SBAI, ESO/Vault/Key Vault"
+        },
+        {
+          "title": "Cloud & Sistemi",
+          "icon": "cloud",
+          "items": "Azure (Functions, Durable, Logic Apps, APIM, ACR, Entra ID, Monitor), OCI/OCIR, Docker Compose, Proxmox VE, Linux/systemd"
+        },
+        {
+          "title": "Backend, API & Edge",
+          "icon": "code",
+          "items": "Java (Spring Boot, JPA), C# (.NET 8, EF Core), Python (Poetry/uv), Node/TS, Go, Bash, gRPC, OpenAPI, ESPHome (MQTT/Zigbee/Matter)"
+        },
+        {
+          "title": "Messaging, Dati & Osservabilità",
+          "icon": "database",
+          "items": "Azure Service Bus, EventHub, RabbitMQ, Cosmos DB, PostgreSQL, SQL Server, Redis, Prometheus, Loki/OpenSearch, InfluxDB, Grafana"
+        },
+        {
+          "title": "Architettura, QA & FinOps",
+          "icon": "users",
+          "items": "Architettura Tecnica, Team Leadership, CQRS/Event Sourcing, Outbox/Saga, JMeter, JUnit/xUnit/Testcontainers, FinOps, Escalation Microsoft L3"
+        }
+      ]
+    }
+  }
+}

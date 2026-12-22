@@ -24,6 +24,24 @@ cpSync(resolve(SRC_DIR, 'assets'), resolve(DIST_DIR, 'assets'), { recursive: tru
 cpSync(resolve(SRC_DIR, 'js'), resolve(DIST_DIR, 'js'), { recursive: true });
 cpSync(resolve(SRC_DIR, 'data'), resolve(DIST_DIR, 'data'), { recursive: true });
 
+// 3b. Copy self-hosted Latin variable webfonts into dist/assets/fonts/
+const fontsDest = resolve(DIST_DIR, 'assets/fonts');
+mkdirSync(fontsDest, { recursive: true });
+const fontFiles = [
+  'node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2',
+  'node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2',
+  'node_modules/@fontsource-variable/syne/files/syne-latin-wght-normal.woff2'
+];
+for (const fontRelPath of fontFiles) {
+  const srcFont = resolve(fontRelPath);
+  if (!existsSync(srcFont)) {
+    console.error(`Build check failed: missing font file ${fontRelPath}`);
+    process.exit(1);
+  }
+  const destName = srcFont.split(/[\\/]/).pop();
+  cpSync(srcFont, resolve(fontsDest, destName));
+}
+
 // Ensure GitHub Pages serves static files without Jekyll processing
 writeFileSync(resolve(DIST_DIR, '.nojekyll'), '', 'utf8');
 
@@ -54,5 +72,11 @@ if (missingRefs.length > 0) {
 
 // Verify JSON data is valid
 JSON.parse(readFileSync(resolve(DIST_DIR, 'data/cv.json'), 'utf8'));
+
+// Verify zero external Google Fonts links remain
+if (builtHtml.includes('fonts.googleapis.com') || builtHtml.includes('fonts.gstatic.com')) {
+  console.error('Build check failed: dist/index.html still references external Google Fonts.');
+  process.exit(1);
+}
 
 console.log(`Build complete: dist/ assembled cleanly (styles.css ${(statSync(cssPath).size / 1024).toFixed(1)} KB).`);

@@ -19,11 +19,11 @@ Technical Architect and DevSecOps Specialist focused on high-throughput Cloud Na
 
 Platform engineering and shift-left governance for a GitHub Enterprise organization exceeding 4,500 repositories in a strictly regulated gaming market (ADM).
 
-- **OKE Clusters & Ephemeral Runners (ARC):** Operate Dev/Prod Oracle OKE clusters (20–30 nodes) hosting Actions Runner Controller pods for Java, .NET, Python, Node.js, and Go workloads alongside platform services (Redis, InfluxDB).
+- **OKE Clusters & Ephemeral Runners (ARC):** Operate Dev/Prod Oracle OKE clusters (20–30 nodes) hosting Actions Runner Controller pods for Java, .NET, Python, Node.js, and Go workloads alongside OCIR, Redis, and observability tooling.
 - **Mobile CI on Orka:** Configure macOS bare-metal virtualized runners via Orka for automated iOS, Android, and Unity build pipelines.
-- **Modular GitHub Actions & GitOps:** Build reusable workflows, composite actions, and matrix dispatchers; automate Helm/Kustomize manifest patching reconciled by ArgoCD.
-- **Shift-Left AppSec & Supply Chain:** Enforce three-tier SonarQube Quality Gates (Bronze/Silver/Gold) on New Code, self-service debt remediation workflows, and Veracode Firewall upstream of Nexus Pro.
-- **SBAI Compliance & IDP Tooling:** Automate immutable build logs and cryptographic checksums for ADM audits; maintain Backstage catalogs, Grafana KPI dashboards, and Go/Python/Bash helper tools.
+- **Modular GitHub Actions & GitOps:** Build reusable workflows, composite actions, and matrix dispatchers; automate Helm/Kustomize manifest patching reconciled by ArgoCD with Ingress and service mesh routing.
+- **Shift-Left AppSec & Supply Chain:** Enforce three-tier SonarQube Quality Gates (Bronze/Silver/Gold) on New Code, Veracode Firewall on Nexus Pro, Cosign image signing, SBOM (Syft/Grype), TruffleHog secret scanning, Trivy, and CrowdStrike.
+- **SBAI Compliance, Secrets & Observability:** Automate immutable build logs and checksums for ADM audits; manage ESO/Sealed Secrets/OCI Vault, Backstage, Prometheus/Alertmanager, Loki/OpenSearch, InfluxDB, and Grafana.
 
 **Measured Impact:**
 - -27% CI cycle time by parallelizing tests, SonarQube analysis, Veracode scans, and Docker builds.
@@ -34,10 +34,10 @@ Platform engineering and shift-left governance for a GitHub Enterprise organizat
 
 Designed Cloud Native, event-driven integration architectures on Microsoft Azure supporting supply-chain operations across 9,000+ pharmacies, leading 2 engineering teams (13 developers).
 
-- **Multi-Team Technical Leadership:** Led the Java/Spring Boot team (6 devs: shared CloudMessage library, Cosmos DB connectors, auth) and the C#/.NET team (7 devs: serverless functions, middleware, utility frameworks).
-- **Architecture Governance & Audits:** Owned reference architectures, PoCs, delivery roadmaps, obsolescence mitigation plans, and international enterprise audit reviews.
+- **Multi-Team Technical Leadership:** Led the Java/Spring Boot team (6 devs: shared CloudMessage library, JPA/Hibernate, Cosmos DB connectors, auth) and the C#/.NET team (7 devs: serverless functions, EF Core, middleware, utility frameworks).
+- **Architecture Governance & Distributed Patterns:** Owned reference architectures (CQRS, Event Sourcing, Outbox/Saga), PoCs, delivery roadmaps, Azure Bicep/ARM provisioning, JMeter load testing, and international enterprise audits.
 - **Core Decoupling Middlewares:** Architected 3 middlewares from scratch: Service Bus ⇄ EventHub bridge, bidirectional SOAP ⇄ REST conversion layer, and Cosmos DB Change Feed ⇄ Service Bus streaming connector.
-- **Runtime Modernization & L3 Escalations:** Executed zero-downtime Blue/Green upgrades (Java 8→11→17, .NET Core 3→6→8) and led direct L3 troubleshooting escalations with Microsoft Engineering on AKS/JVM and Service Bus SDK defects.
+- **Runtime Modernization & L3 Escalations:** Executed zero-downtime Blue/Green upgrades (Java 8→11→17, .NET Core 3→6→8) via Azure DevOps Pipelines and led direct L3 escalations with Microsoft Engineering on AKS/JVM and Service Bus SDK defects.
 
 **Measured Impact:**
 - -30% compute cost by refactoring 23–25 Spring Boot replicas into 19 serverless C#/.NET Isolated instances (pre-warming and scale-out tuning).
@@ -70,26 +70,26 @@ Contributed to competitive European applied research grants (PICO-E-PRO and PACI
 
 ## Technical Skills
 
-- **Kubernetes & GitOps:** K8s, OKE (Oracle), AKS (Azure), ArgoCD, Helm, Kustomize, KEDA
-- **CI/CD & Automation:** GitHub Actions (4,500+ repos, Reusable & Composite), ARC, Orka (macOS CI)
-- **AppSec & Governance:** Veracode (SAST/SCA & Firewall), SonarQube Quality Gates, Nexus Pro, OCI Vault, Sealed Secrets, SBAI
-- **Cloud & Virtualization:** Microsoft Azure (Functions, APIM, AKS, Spot), Oracle Cloud (OCI, OKE), Docker, Proxmox VE
-- **Backend & Edge:** Java (8→11→17, Spring Boot), C# (.NET 8 Isolated), Python, Go, Bash, ESPHome (ESP32-S3)
-- **Messaging & Data:** Azure Service Bus (~3,000 TPS), EventHub, Cosmos DB (Change Feed), Redis, InfluxDB, Grafana
-- **Leadership & FinOps:** Technical Architecture, Team Lead (13 devs), FinOps (-30% compute cost), L3 Vendor Escalations (Microsoft)
+- **Kubernetes, Mesh & GitOps:** AKS, OKE, ArgoCD, Helm, Kustomize, KEDA, NGINX/Traefik/Envoy, Istio/Linkerd
+- **CI/CD & IaC:** GitHub Actions (4,500+ repos), ARC, Orka, Azure DevOps, Drone CI, Terraform, Bicep/ARM
+- **AppSec & Supply Chain:** Veracode (SAST/SCA/Firewall), SonarQube, Nexus Pro, Cosign, SBOM, TruffleHog, Trivy, CrowdStrike, SBAI, ESO/Vault/Key Vault
+- **Cloud & Systems:** Azure (Functions, Durable, Logic Apps, APIM, ACR, Entra ID, Monitor), OCI/OCIR, Docker Compose, Proxmox VE, Linux/systemd
+- **Backend, APIs & Edge:** Java (Spring Boot, JPA), C# (.NET 8, EF Core), Python (Poetry/uv), Node/TS, Go, Bash, gRPC, OpenAPI, ESPHome (MQTT/Zigbee/Matter)
+- **Messaging, Data & Observability:** Service Bus (~3,000 TPS), EventHub, RabbitMQ, Cosmos DB, PostgreSQL, SQL Server, Redis, Prometheus, Loki/OpenSearch, InfluxDB, Grafana
+- **Architecture, QA & FinOps:** Team Lead (13 devs), CQRS/Event Sourcing, Outbox/Saga, JMeter, JUnit/xUnit/Testcontainers, FinOps (-30%), Microsoft L3 Escalations
 
 ---
 
 ## Personal Projects, Homelab & IoT
 
 ### Self-Hosted Homelab Infrastructure
-Bare-metal Proxmox VE environment engineered with network segmentation, shared NAS storage, zero-trust ingress, and federated OIDC SSO.
+Bare-metal Proxmox VE environment provisioned with Terraform, Docker Compose, reverse proxying, zero-trust ingress, and federated OIDC SSO.
 
-- Proxmox VE (Type-1) hypervisor isolating services across VMs and LXC containers with ZFS snapshots.
-- Tailscale (WireGuard) mesh backbone for remote administration with zero open WAN ports.
-- Cloudflare Tunnels for outbound TLS zero-trust web exposure.
+- Proxmox VE (Type-1) hypervisor isolating services across VMs and LXC containers provisioned via Terraform.
+- Docker Compose stacks behind Caddy / Traefik / HAProxy reverse proxies.
+- Tailscale (WireGuard) mesh backbone plus Cloudflare Tunnels for zero open WAN ports.
 - Dedicated NFS storage supporting persistent container volumes and backups.
-- Centralized OIDC identity provider (Pocket ID) protecting Home Assistant, Immich, and Vikunja.
+- Centralized OIDC SSO (Pocket ID) protecting Home Assistant (MQTT, Zigbee, Z-Wave, Matter), Immich, and Vikunja.
 
 ### SmartDisplay — IoT & Bare-Metal Edge — [github.com/pasmimmo/SmartDisplay](https://github.com/pasmimmo/SmartDisplay)
 Full ESPHome firmware rewrite for a 1.28" circular ESP32-S3 display, migrating from closed proprietary cloud software to local Home Assistant integration.

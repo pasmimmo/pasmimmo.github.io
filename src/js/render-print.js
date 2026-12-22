@@ -13,8 +13,8 @@ export function renderPrintView() {
   const c = data.contact;
 
   container.innerHTML = `
-    <div class="space-y-3 text-[10px] leading-snug text-black">
-      <header class="border-b-2 border-black pb-2.5 flex justify-between items-start gap-4">
+    <div class="space-y-2.5 text-[9.2px] leading-snug text-black">
+      <header class="border-b-2 border-black pb-2 flex justify-between items-start gap-4">
         <div class="space-y-0.5">
           <h1 class="text-xl font-black uppercase tracking-tight text-black">${escapeHtml(c.name)}</h1>
           <p class="text-xs font-bold text-gray-800">${escapeHtml(c.role)}</p>
@@ -38,27 +38,27 @@ export function renderPrintView() {
         <p class="text-[9.5px] leading-relaxed text-gray-800">${escapeHtml(data.summaries.executive)}</p>
       </section>
 
-      <section class="space-y-2.5">
-        <h2 class="text-[10.5px] font-black uppercase tracking-wider border-b border-gray-400 pb-0.5">
+      <section class="space-y-2">
+        <h2 class="text-[10px] font-black uppercase tracking-wider border-b border-gray-400 pb-0.5">
           ${escapeHtml(data.ui.printExperienceTitle)}
         </h2>
         ${data.experiences.map((exp) => `
-          <div class="page-break-avoid space-y-1">
+          <div class="page-break-avoid space-y-0.5">
             <div class="flex justify-between items-baseline gap-2">
-              <h3 class="text-[10px] font-bold text-black">
+              <h3 class="text-[9.6px] font-bold text-black">
                 ${escapeHtml(exp.role)} — <span class="font-normal italic">${escapeHtml(exp.company)} (${escapeHtml(data.ui.labelClient)}: ${escapeHtml(exp.client)})</span>
               </h3>
-              <span class="text-[9px] font-mono font-bold text-gray-700 shrink-0">${escapeHtml(exp.period)}</span>
+              <span class="text-[8.6px] font-mono font-bold text-gray-700 shrink-0">${escapeHtml(exp.period)}</span>
             </div>
-            <p class="text-[9px] text-gray-600">${escapeHtml(exp.location)} · ${escapeHtml(exp.scale)}</p>
-            <p class="text-[9.5px] text-gray-800">${escapeHtml(exp.narrative)}</p>
+            <p class="text-[8.6px] text-gray-600">${escapeHtml(exp.location)} · ${escapeHtml(exp.scale)}</p>
+            <p class="text-[9px] text-gray-800">${escapeHtml(exp.narrative)}</p>
             ${exp.responsibilities.length > 0 ? `
-              <ul class="list-disc pl-4 space-y-0.5 text-[9.2px] text-gray-800">
+              <ul class="list-disc pl-4 space-y-0.5 text-[8.8px] text-gray-800">
                 ${exp.responsibilities.map((resp) => `<li><strong>${escapeHtml(resp.title)}:</strong> ${escapeHtml(resp.description)}</li>`).join('')}
               </ul>
             ` : ''}
             ${exp.quantifiableResults.length > 0 ? `
-              <div class="text-[9.2px] text-black font-semibold pl-2 border-l-2 border-black space-y-0.5">
+              <div class="text-[8.8px] text-black font-semibold pl-2 border-l-2 border-black space-y-0.5">
                 ${exp.quantifiableResults.map((result) => `<p>▸ ${escapeHtml(result)}</p>`).join('')}
               </div>
             ` : ''}
@@ -67,19 +67,19 @@ export function renderPrintView() {
       </section>
 
       <section class="page-break-avoid space-y-1 pt-0.5">
-        <h2 class="text-[10.5px] font-black uppercase tracking-wider border-b border-gray-400 pb-0.5">
+        <h2 class="text-[10px] font-black uppercase tracking-wider border-b border-gray-400 pb-0.5">
           ${escapeHtml(data.ui.printSkillsTitle)}
         </h2>
-        <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-[9.2px] text-gray-800">
+        <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 text-[8.6px] text-gray-800">
           ${data.ui.skillCategories.map((cat) => `<p><strong>${escapeHtml(cat.title)}:</strong> ${escapeHtml(cat.items)}</p>`).join('')}
         </div>
       </section>
 
       <section class="page-break-avoid space-y-1 pt-0.5">
-        <h2 class="text-[10.5px] font-black uppercase tracking-wider border-b border-gray-400 pb-0.5">
+        <h2 class="text-[10px] font-black uppercase tracking-wider border-b border-gray-400 pb-0.5">
           ${escapeHtml(data.ui.printProjectsTitle)}
         </h2>
-        <div class="space-y-1 text-[9.2px] text-gray-800">
+        <div class="space-y-0.5 text-[8.6px] text-gray-800">
           ${data.homelab.map((project) => `
             <p>
               <strong>${escapeHtml(project.title)}${project.repoDisplay ? ` (${escapeHtml(project.repoDisplay)})` : ''}:</strong>

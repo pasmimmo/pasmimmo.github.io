@@ -27,7 +27,7 @@ See also: [Repository README](../README.md) · [English ATS CV](cv-en.md) · [It
 
 ## L0 · Core — Bare-Metal, OS & Core Runtimes
 
-Operating systems, Linux cgroups, backend runtimes, low-level networking, and embedded firmware performance.
+Operating systems, Linux/systemd diagnostics, backend runtimes, API contracts, low-level networking, and embedded edge firmware.
 
 ### Key Metrics
 - -30% compute cost via .NET 8 Isolated refactoring
@@ -38,20 +38,22 @@ Operating systems, Linux cgroups, backend runtimes, low-level networking, and em
 
 | Technology | Scope | Context | Technical Impact |
 | --- | --- | --- | --- |
-| **Linux Kernel & OS** | Resource quotas, cgroups v1/v2, thread pools, and I/O debugging | AKS / OKE clusters, Linux VMs, CI runner nodes | Resolved container quota vs. JVM misalignment to eliminate OOM crashes under ~3,000 TPS load |
-| **Java (8 → 11 → 17) & Spring Boot** | Enterprise microservices, shared libraries, and reactive streams | Walgreens Boots Alliance (WBA) | Standardized CloudMessage library and executed zero-downtime runtime upgrades |
-| **C# / .NET 8 (Isolated Worker Model)** | High-throughput serverless microservices and order processing | Walgreens Boots Alliance (WBA) | -30% compute cost by replacing 23–25 Spring Boot replicas with 19 serverless instances |
-| **Python** | Time-series forecasting, CNN deep learning, and platform automation | ACT Operations Research (Cod19), University of Salerno, Sisal | Hospital bed saturation models and automated telemetry/KPI extraction utilities |
+| **Linux Kernel, Systemd & OS Diagnostics** | Resource quotas, cgroups v1/v2, systemd services, strace, perf, tcpdump, ss | AKS / OKE clusters, Linux VMs, CI runner nodes | Resolved container quota vs. JVM misalignment to eliminate OOM crashes under ~3,000 TPS load |
+| **Java (8 → 11 → 17) & Spring Boot** | Microservices, Spring Data JPA/Hibernate, Maven/Gradle, JUnit/Mockito/Testcontainers | Walgreens Boots Alliance (WBA) | Standardized CloudMessage library and executed zero-downtime runtime upgrades |
+| **C# / .NET 8 (Isolated Worker Model)** | Serverless microservices, Entity Framework Core, NuGet, xUnit/NUnit | Walgreens Boots Alliance (WBA) | -30% compute cost by replacing 23–25 Spring Boot replicas with 19 serverless instances |
+| **Python (Poetry & uv)** | Time-series forecasting, CNN deep learning, and platform automation | ACT Operations Research (Cod19), University of Salerno, Sisal | Hospital bed saturation models and fast automated telemetry/KPI utilities |
+| **Node.js & TypeScript** | Platform automation tooling, CI helpers, and supporting microservices | Sisal (Flutter SEA), Platform Engineering | Cross-team scripting and web/API tooling alongside multi-stack runner pipelines |
 | **Go & Bash** | Platform CLIs, helper utilities, and CI/CD automation scripts | Sisal (Flutter SEA), Platform Engineering | Lightweight, low-overhead code metrics aggregation and build automation |
-| **ESPHome (ESP32-S3 Edge Firmware)** | Custom bare-metal firmware for microcontroller edge displays | SmartDisplay (Open Source) | 30 FPS LVGL 8 UI via 80 MHz SPI DMA, circular LIFO alarm buffer, Passive BLE Proxy |
+| **gRPC / Protobuf & API Contracts** | High-efficiency RPC plus OpenAPI, Swagger, and AsyncAPI specifications | Walgreens Boots Alliance (WBA), Sisal | Strict contract-first integration across synchronous and event-driven services |
+| **ESPHome & Home Assistant Protocols** | ESP32-S3 bare-metal firmware, MQTT, Zigbee, Z-Wave, Matter | SmartDisplay (Open Source), Homelab IoT | 30 FPS LVGL 8 UI via 80 MHz SPI DMA, circular LIFO buffer, Passive BLE Proxy, local smart home integration |
 | **Tailscale (WireGuard)** | Zero-trust encrypted point-to-point mesh networking | Homelab & Remote Ops | Secure remote administration with zero exposed WAN ports |
-| **NFS** | Shared network storage for virtualized workloads | Homelab Proxmox & Dedicated NAS | Persistent volumes for immutable snapshots and container data |
+| **NFS** | Shared network storage for virtualized workloads | Homelab Proxmox & Dedicated NAS | Persistent volumes for backups and container data |
 
 ---
 
 ## L1 · Platform — Containers, CI/CD, AppSec & Quality
 
-Software delivery automation, container engineering, ephemeral runner fleets, quality gates, and shift-left security.
+Delivery automation, container orchestration, supply-chain security, secret scanning, observability, and load testing.
 
 ### Key Metrics
 - 4,500+ repositories governed by reusable pipelines
@@ -62,23 +64,25 @@ Software delivery automation, container engineering, ephemeral runner fleets, qu
 
 | Technology | Scope | Context | Technical Impact |
 | --- | --- | --- | --- |
-| **Docker** | Multi-stage builds, layer caching, and container hardening | Sisal, WBA, Homelab | Minimal OCI-compliant images with reduced footprint and attack surface |
-| **Proxmox VE (Hypervisor, VM & LXC)** | Type-1 bare-metal virtualization and LXC orchestration | Homelab Infrastructure | Isolated workloads backed by automated ZFS snapshots |
+| **Docker & Docker Compose** | Multi-stage builds, layer caching, hardening, and multi-container orchestration | Sisal, WBA, Homelab | Minimal OCI-compliant images and reproducible self-hosted service stacks |
+| **Proxmox VE (Hypervisor, VM & LXC)** | Type-1 bare-metal virtualization and LXC container isolation | Homelab Infrastructure | Segmented, reliable virtual workloads managed alongside Terraform |
 | **Actions Runner Controller (ARC)** | Autoscaling ephemeral GitHub Actions runners on Kubernetes | Sisal (Flutter SEA) | Multi-stack isolation (Java, .NET, Python, Node.js, Go) and elastic build capacity |
 | **Orka (macOS Bare-Metal Mobile CI)** | Apple bare-metal virtualization for mobile build runners | Sisal (Flutter SEA) | Dedicated CI pipelines for iOS, Android, and Unity assets |
 | **GitHub Actions (Reusable & Composite)** | Modular CI framework across 4,500+ enterprise repositories | Sisal (Flutter SEA) | -27% CI cycle time via parallelized tests, security scans, and image builds |
+| **Azure DevOps Pipelines & Drone CI** | Multi-platform CI/CD pipeline authoring, release gates, and automation | Walgreens Boots Alliance (WBA), Prior Delivery | Consistent build, test, and Blue/Green release workflows across cloud platforms |
 | **SonarQube (Quality Gates)** | Three-tier blocking gates (Bronze/Silver/Gold) on New Code | Sisal (Flutter SEA) | -60% licensed LoC and +70% speed by moving metrics extraction to scheduled InfluxDB workflows |
 | **Veracode (SAST & SCA)** | Static code analysis and third-party dependency scanning | Sisal (Flutter SEA) | Shift-left CVE detection blocking vulnerable merges on protected branches |
 | **Veracode Firewall & Nexus Pro** | Supply-chain proxy inspecting Maven, npm, NuGet, PyPI, and Docker | Sisal (Flutter SEA) | Preventive blocking of malicious or critically vulnerable upstream packages |
+| **Supply Chain, Secrets & Runtime Security** | Cosign/Sigstore signing, SBOM (Syft/Grype), TruffleHog secret scanning, Trivy, CrowdStrike | Sisal (Flutter SEA) | End-to-end artifact integrity, secret-leak prevention, and container vulnerability defense |
 | **SBAI Regulatory Compliance (ADM)** | Supervised Build and Install provenance automation | Sisal (Flutter SEA) | Immutable build logs and cryptographic checksums for regulatory audits |
-| **InfluxDB & Grafana** | Time-series build telemetry and code quality KPI dashboards | Sisal (Flutter SEA) | Real-time visibility into pipeline performance and tech debt across 4,500+ repos |
-| **Backstage (IDP)** | Internal Developer Portal, service catalog, and documentation | Sisal (Flutter SEA) | Faster service discovery and standardized pipeline templates |
+| **Observability Stack** | Prometheus, Alertmanager, Loki, ELK/OpenSearch, InfluxDB, and Grafana | Sisal (Flutter SEA), Platform Ops | Unified metrics, centralized log aggregation, alerting, and KPI dashboards for 4,500+ repos |
+| **Backstage (IDP) & JMeter Testing** | Internal Developer Portal, service catalog, and JMeter load testing | Sisal (Flutter SEA), WBA | Standardized service discovery plus repeatable throughput validation before production releases |
 
 ---
 
-## L2 · Cloud — Cloud, Orchestration & Distributed Data
+## L2 · Cloud — Cloud, Orchestration, IaC & Data
 
-Multi-cloud Kubernetes clusters, declarative GitOps, event-driven streaming, serverless scale, and zero-trust ingress.
+Multi-cloud Kubernetes, service mesh, Infrastructure as Code, GitOps, event streaming, distributed databases, and zero-trust ingress.
 
 ### Key Metrics
 - ~3,000 peak TPS routed through Azure Service Bus
@@ -90,15 +94,17 @@ Multi-cloud Kubernetes clusters, declarative GitOps, event-driven streaming, ser
 | Technology | Scope | Context | Technical Impact |
 | --- | --- | --- | --- |
 | **Kubernetes (AKS & OKE, 20–30 nodes)** | Production container orchestration across Azure and OCI | Sisal (Flutter SEA), Walgreens Boots Alliance (WBA) | High-availability clusters with zero-downtime rolling updates |
+| **Kubernetes Networking & Service Mesh** | NGINX Ingress, Traefik, Envoy, Istio/Linkerd, Caddy, HAProxy | Sisal (Flutter SEA), WBA, Homelab | Resilient traffic routing, mTLS service-to-service communication, and edge reverse proxying |
 | **GitOps (ArgoCD, Helm, Kustomize)** | Declarative continuous delivery reconciled from Git | Sisal (Flutter SEA) | CI-driven manifest patching and continuous cluster state reconciliation |
+| **Infrastructure as Code** | Terraform (Homelab), Azure Bicep, and ARM Templates | Homelab Infrastructure, Walgreens Boots Alliance (WBA) | Version-controlled, repeatable infrastructure provisioning across cloud and bare-metal |
 | **KEDA (Event-Driven Autoscaling)** | Horizontal pod scaling driven by Service Bus queue depth | Walgreens Boots Alliance (WBA) | -10% cluster compute cost through demand-driven scaling |
-| **Microsoft Azure** | Functions, APIM, AKS, and Spot Instances for serverless platforms | Walgreens Boots Alliance (WBA) | -15% non-prod environment cost via Spot Instances and centralized API governance |
-| **Oracle Cloud Infrastructure (OCI, OKE)** | Enterprise cloud hosting Kubernetes build clusters and runners | Sisal (Flutter SEA) | High-throughput compute supporting thousands of concurrent daily pipelines |
+| **Microsoft Azure Platform** | Functions, Durable Functions, Logic Apps, APIM, AKS, ACR, Monitor/App Insights, Entra ID, Blob Storage, Spot | Walgreens Boots Alliance (WBA) | -15% non-prod cost via Spot Instances, managed identities, and full API/serverless governance |
+| **Oracle Cloud Infrastructure (OCI, OKE, OCIR)** | Enterprise cloud hosting Kubernetes build clusters, runners, and container registry | Sisal (Flutter SEA) | High-throughput compute and private OCI image distribution for thousands of daily pipelines |
+| **Secret Management** | External Secrets Operator (ESO), Sealed Secrets, Azure Key Vault, OCI Vault | Sisal (Flutter SEA), Walgreens Boots Alliance (WBA) | Encrypted GitOps-safe secret sync decrypted strictly inside authorized runtimes |
 | **Cosmos DB & Change Feed** | Distributed NoSQL storage with reactive mutation streaming | Walgreens Boots Alliance (WBA) | Change Feed ⇄ Service Bus pattern decoupling persistence from event propagation |
 | **Azure Service Bus (~3,000 TPS)** | Enterprise broker with FIFO sessions and transactional queues | Walgreens Boots Alliance (WBA) | Core routing backbone serving 9,000+ retail pharmacies at peak throughput |
-| **Azure EventHub** | High-volume event streaming for logs and analytics ingestion | Walgreens Boots Alliance (WBA) | Service Bus ⇄ EventHub bridge separating transactional and analytical traffic |
-| **Redis** | In-memory caching and distributed state store | Sisal, WBA | Sub-millisecond read latency and backend database offloading |
-| **Sealed Secrets & OCI Vault** | Encrypted secret lifecycle integrated into GitOps repositories | Sisal (Flutter SEA) | Safe version-controlled secrets decrypted strictly inside target clusters |
+| **Azure EventHub & RabbitMQ** | High-volume event streaming and flexible AMQP message brokering | Walgreens Boots Alliance (WBA) | Service Bus ⇄ EventHub bridge and asynchronous decoupling across enterprise domains |
+| **PostgreSQL, Microsoft SQL Server & Redis** | Relational persistence plus in-memory distributed caching | Sisal, WBA | Durable transactional stores protected by sub-millisecond Redis read caching |
 | **Cloudflare Tunnels (Zero-Trust)** | Authenticated outbound TLS tunnels without inbound port forwarding | Homelab Infrastructure | End-to-end TLS exposure with automated edge protection |
 
 ---

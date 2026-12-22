@@ -25,10 +25,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -39,7 +39,7 @@ jobs:
       - name: Validate cv.json schema, parity, and PII rules
         run: npm run validate
 
-      - name: Check generated Markdown docs for drift
+      - name: Check generated Markdown docs and OG SVG for drift
         run: npm run docs:check
 
       - name: Build static site into dist/

@@ -113,16 +113,41 @@ function renderApp() {
 }
 
 /**
- * Lightweight fallback for browsers without native Popover API support.
+ * Precise popover positioning fallback for browsers without CSS Anchor Positioning
+ * and lightweight click/Escape toggle fallback when native Popover API is missing.
  */
-function setupPopoverFallback() {
+function setupPopoverPositioning() {
   const popover = document.getElementById('contacts-popover');
   const trigger = document.getElementById('btn-contacts-top');
-  if (!popover || !trigger || 'popover' in HTMLElement.prototype) return;
+  if (!popover || !trigger) return;
+
+  const positionRelativeToTrigger = () => {
+    const rect = trigger.getBoundingClientRect();
+    const width = popover.offsetWidth || 272;
+    const left = Math.min(Math.max(8, rect.right - width), window.innerWidth - width - 8);
+    popover.style.top = `${Math.round(rect.bottom + 8)}px`;
+    popover.style.left = `${Math.round(left)}px`;
+    popover.style.right = 'auto';
+  };
+
+  const hasAnchorPositioning = typeof CSS !== 'undefined' && CSS.supports('position-area', 'block-end span-inline-start');
+  if ('popover' in HTMLElement.prototype) {
+    if (!hasAnchorPositioning) {
+      popover.addEventListener('toggle', (event) => {
+        if (event.newState === 'open') positionRelativeToTrigger();
+      });
+      window.addEventListener('resize', () => {
+        if (popover.matches(':popover-open')) positionRelativeToTrigger();
+      });
+    }
+    return;
+  }
 
   trigger.addEventListener('click', (event) => {
     event.stopPropagation();
-    popover.classList.toggle('is-open-fallback');
+    const willOpen = !popover.classList.contains('is-open-fallback');
+    popover.classList.toggle('is-open-fallback', willOpen);
+    if (willOpen) positionRelativeToTrigger();
   });
   document.addEventListener('click', (event) => {
     if (!popover.contains(event.target) && !trigger.contains(event.target)) {
@@ -130,9 +155,7 @@ function setupPopoverFallback() {
     }
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      popover.classList.remove('is-open-fallback');
-    }
+    if (event.key === 'Escape') popover.classList.remove('is-open-fallback');
   });
 }
 
@@ -251,7 +274,7 @@ function setupEventListeners() {
     renderXRayView();
   });
 
-  setupPopoverFallback();
+  setupPopoverPositioning();
 }
 
 async function init() {

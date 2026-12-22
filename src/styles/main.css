@@ -4,14 +4,39 @@
 @source "../404.html";
 @source "../js/**/*.js";
 
+/* Self-hosted variable fonts (zero external Google Fonts requests) */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("./fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("./fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url("./fonts/syne-latin-wght-normal.woff2") format("woff2");
+}
+
 @theme {
   --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-poster-teal: #00a885;
-  --color-poster-teal-dark: #017a60;
-  --color-poster-teal-text: #007059;
+  --color-poster-teal: #007c62;
+  --color-poster-teal-dark: #00644f;
+  --color-poster-teal-text: #00644f;
   --color-poster-cream: #fbf7ee;
   --color-poster-paper: #ffffff;
   --color-poster-coral: #e2513a;
@@ -213,7 +238,7 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 9mm 11mm;
+    margin: 7.5mm 9.5mm;
   }
 
   body {

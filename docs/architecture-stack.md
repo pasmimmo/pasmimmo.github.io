@@ -30,22 +30,22 @@ See also: [Repository README](../README.md) · [English ATS CV](cv-en.md) · [It
 Operating systems, Linux/systemd diagnostics, backend runtimes, API contracts, low-level networking, and embedded edge firmware.
 
 ### Key Metrics
-- -30% compute cost via .NET 8 Isolated refactoring
-- SPI DMA at 80 MHz driving LVGL 8 at 30 FPS
+- 3,000+ TPS & -30% compute cost via Java → Azure Functions (.NET 8 Isolated)
+- SPI DMA at 80 MHz driving LVGL 9 at 30 FPS (ESP32-S3)
 - -20 mA idle draw via hardware audio power gating (GPIO46)
 
 ### Technologies
 
 | Technology | Scope | Context | Technical Impact |
 | --- | --- | --- | --- |
-| **Linux Kernel, Systemd & OS Diagnostics** | Resource quotas, cgroups v1/v2, systemd services, strace, perf, tcpdump, ss | AKS / OKE clusters, Linux VMs, CI runner nodes | Resolved container quota vs. JVM misalignment to eliminate OOM crashes under ~3,000 TPS load |
+| **Linux Kernel, Systemd & OS Diagnostics** | Resource quotas, cgroups v1/v2, systemd services, strace, perf, tcpdump, ss | AKS / OKE clusters, Linux VMs, CI runner nodes | Resolved container cgroup quota vs. JVM misalignment, eliminating recurring OOM crashes on AKS Java workloads |
 | **Java (8 → 11 → 17) & Spring Boot** | Microservices, Spring Data JPA/Hibernate, Maven/Gradle, JUnit/Mockito/Testcontainers | Walgreens Boots Alliance (WBA) | Standardized CloudMessage library and executed zero-downtime runtime upgrades |
-| **C# / .NET 8 (Isolated Worker Model)** | Serverless microservices, Entity Framework Core, NuGet, xUnit/NUnit | Walgreens Boots Alliance (WBA) | -30% compute cost by replacing 23–25 Spring Boot replicas with 19 serverless instances |
+| **C# / .NET 8 (Isolated Worker Model)** | Serverless microservices, Entity Framework Core, NuGet, xUnit/NUnit | Walgreens Boots Alliance (WBA) | 3,000+ TPS sustained and -30% compute cost by refactoring 23–25 Java/Spring Boot replicas into 19 serverless C#/.NET 8 Isolated Azure Functions |
 | **Python (Poetry & uv)** | Time-series forecasting, CNN deep learning, and platform automation | ACT Operations Research (Cod19), University of Salerno, Sisal | Hospital bed saturation models and fast automated telemetry/KPI utilities |
 | **Node.js & TypeScript** | Platform automation tooling, CI helpers, and supporting microservices | Sisal (Flutter SEA), Platform Engineering | Cross-team scripting and web/API tooling alongside multi-stack runner pipelines |
 | **Go & Bash** | Platform CLIs, helper utilities, and CI/CD automation scripts | Sisal (Flutter SEA), Platform Engineering | Lightweight, low-overhead code metrics aggregation and build automation |
 | **gRPC / Protobuf & API Contracts** | High-efficiency RPC plus OpenAPI, Swagger, and AsyncAPI specifications | Walgreens Boots Alliance (WBA), Sisal | Strict contract-first integration across synchronous and event-driven services |
-| **ESPHome & Home Assistant Protocols** | ESP32-S3 bare-metal firmware, MQTT, Zigbee, Z-Wave, Matter | SmartDisplay (Open Source), Homelab IoT | 30 FPS LVGL 8 UI via 80 MHz SPI DMA, circular LIFO buffer, Passive BLE Proxy, local smart home integration |
+| **ESPHome & Home Assistant Protocols** | ESP32-S3 bare-metal firmware, MQTT, Zigbee, Z-Wave, Matter | esphome-devices, ha-smart-zone-heating, Homelab IoT | LVGL 9 circular UI at 30 FPS via 80 MHz SPI DMA, LIFO carousel, assist voice/TTS, VL53L0X ToF filtering, and local smart home integration |
 | **Tailscale (WireGuard)** | Zero-trust encrypted point-to-point mesh networking | Homelab & Remote Ops | Secure remote administration with zero exposed WAN ports |
 | **NFS** | Shared network storage for virtualized workloads | Homelab Proxmox & Dedicated NAS | Persistent volumes for backups and container data |
 
@@ -85,7 +85,7 @@ Delivery automation, container orchestration, supply-chain security, secret scan
 Multi-cloud Kubernetes, service mesh, Infrastructure as Code, GitOps, event streaming, distributed databases, and zero-trust ingress.
 
 ### Key Metrics
-- ~3,000 peak TPS routed through Azure Service Bus
+- 3,000+ peak TPS routed through Azure Service Bus
 - 3 core decoupling and protocol-conversion middlewares
 - -10% cluster cost via KEDA & -15% non-prod via Spot Instances
 
@@ -102,7 +102,7 @@ Multi-cloud Kubernetes, service mesh, Infrastructure as Code, GitOps, event stre
 | **Oracle Cloud Infrastructure (OCI, OKE, OCIR)** | Enterprise cloud hosting Kubernetes build clusters, runners, and container registry | Sisal (Flutter SEA) | High-throughput compute and private OCI image distribution for thousands of daily pipelines |
 | **Secret Management** | External Secrets Operator (ESO), Sealed Secrets, Azure Key Vault, OCI Vault | Sisal (Flutter SEA), Walgreens Boots Alliance (WBA) | Encrypted GitOps-safe secret sync decrypted strictly inside authorized runtimes |
 | **Cosmos DB & Change Feed** | Distributed NoSQL storage with reactive mutation streaming | Walgreens Boots Alliance (WBA) | Change Feed ⇄ Service Bus pattern decoupling persistence from event propagation |
-| **Azure Service Bus (~3,000 TPS)** | Enterprise broker with FIFO sessions and transactional queues | Walgreens Boots Alliance (WBA) | Core routing backbone serving 9,000+ retail pharmacies at peak throughput |
+| **Azure Service Bus (3,000+ TPS)** | Enterprise broker with FIFO sessions and transactional queues | Walgreens Boots Alliance (WBA) | Core transactional routing backbone serving 9,000+ retail pharmacies at 3,000+ TPS peak throughput |
 | **Azure EventHub & RabbitMQ** | High-volume event streaming and flexible AMQP message brokering | Walgreens Boots Alliance (WBA) | Service Bus ⇄ EventHub bridge and asynchronous decoupling across enterprise domains |
 | **PostgreSQL, Microsoft SQL Server & Redis** | Relational persistence plus in-memory distributed caching | Sisal, WBA | Durable transactional stores protected by sub-millisecond Redis read caching |
 | **Cloudflare Tunnels (Zero-Trust)** | Authenticated outbound TLS tunnels without inbound port forwarding | Homelab Infrastructure | End-to-end TLS exposure with automated edge protection |
@@ -115,7 +115,7 @@ Multi-cloud Kubernetes, service mesh, Infrastructure as Code, GitOps, event stre
 *Deep Troubleshooting · Kubernetes / JVM Cgroups*
 
 - **Situation:** After a Kubernetes/containerd node upgrade on AKS, legacy Java microservices experienced recurring Out-Of-Memory (OOM) crashes and steep throughput degradation.
-- **Task:** Isolate the root cause on production order-routing workloads (~3,000 TPS) and restore full availability without regressions.
+- **Task:** Isolate the root cause on production order-routing AKS workloads serving 9,000+ pharmacies and restore full availability without regressions.
 - **Action:** Profiled JVM memory behavior inside containers and isolated a runtime failure to recognize container cgroup quotas (binding incorrectly to host node capacity and exhausting thread pools). Escalated to Microsoft Engineering (L3), identified the backported runtime fix, and standardized container images with explicit cgroup isolation flags.
 - **Result:** Eliminated OOM crashes immediately, restored predictable memory limits, and safeguarded operations across 9,000+ pharmacies.
 

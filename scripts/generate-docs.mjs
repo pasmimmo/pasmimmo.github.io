@@ -21,7 +21,7 @@ function renderOgImageSvg(enData) {
   const l0 = 'Linux · Java · .NET 8 · ESP32';
   const l1 = 'Docker · ARC · Veracode · SBAI';
   const l2 = 'AKS · OKE · ArgoCD · KEDA';
-  const metrics = '4,500+ repos  ·  ~3,000 TPS  ·  -30% compute cost';
+  const metrics = '4,500+ repos  ·  3,000+ TPS  ·  -30% compute cost';
 
   return normalizeLf([
     '<!-- Generated from src/data/cv.json by scripts/generate-docs.mjs. Do not edit manually. -->',

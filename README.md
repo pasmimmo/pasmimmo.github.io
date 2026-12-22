@@ -1,5 +1,10 @@
 # pasmimmo.github.io
 
+[![CI](https://github.com/pasmimmo/pasmimmo.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/pasmimmo/pasmimmo.github.io/actions/workflows/ci.yml)
+[![TruffleHog](https://github.com/pasmimmo/pasmimmo.github.io/actions/workflows/trufflehog.yml/badge.svg)](https://github.com/pasmimmo/pasmimmo.github.io/actions/workflows/trufflehog.yml)
+[![Live Portfolio](https://img.shields.io/badge/Live-pasmimmo.github.io-007c62)](https://pasmimmo.github.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-ffd152.svg)](LICENSE)
+
 Interactive **3-Layer Architecture Portfolio** and **ATS-friendly Curriculum Vitae** for **Domenico Pascucci (`@pasmimmo`)** — *Technical Architect & DevSecOps Specialist*.
 
 Live site: [https://pasmimmo.github.io/](https://pasmimmo.github.io/)

@@ -24,6 +24,6 @@
   <rect x="780" y="396" width="10" height="106" rx="5" fill="#ffd152" />
   <text x="810" y="434" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="800" fill="#855a00">L2 · CLOUD</text>
   <text x="810" y="468" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="600" fill="#181615">AKS · OKE · ArgoCD · KEDA</text>
-  <text x="112" y="550" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" fill="#55504b">4,500+ repos  ·  ~3,000 TPS  ·  -30% compute cost</text>
+  <text x="112" y="550" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" fill="#55504b">4,500+ repos  ·  3,000+ TPS  ·  -30% compute cost</text>
   <text x="1088" y="550" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="800" fill="#b83722">pasmimmo.github.io</text>
 </svg>

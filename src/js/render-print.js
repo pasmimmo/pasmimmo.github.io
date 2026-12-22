@@ -235,24 +235,25 @@ export function renderPrintView() {
           </div>
         </section>
 
-        <!-- Personal Projects, Homelab & IoT -->
+        <!-- Personal Projects, Homelab & Open Source (compact 2x2 grid) -->
         <section class="page-break-avoid">
           ${renderSectionHeading(data.ui.printProjectsTitle, 'bg-poster-teal')}
-          <div class="grid grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-2 gap-2">
             ${data.homelab.map((project) => `
-              <article class="p-2.5 rounded-xl bg-white border border-poster-line space-y-1">
-                <div>
-                  <h3 class="font-heading text-[9px] font-bold text-poster-charcoal leading-tight">
+              <article class="p-2 rounded-xl bg-white border border-poster-line space-y-0.5">
+                <div class="flex items-start justify-between gap-1.5">
+                  <h3 class="font-heading text-[8.6px] font-bold text-poster-charcoal leading-tight">
                     ${escapeHtml(project.title)}
                   </h3>
                   ${project.repoDisplay ? `
-                    <a href="${escapeHtml(project.repo)}" class="font-mono text-[7.5px] font-bold text-poster-coral-text">
-                      ${escapeHtml(project.repoDisplay)}
+                    <a href="${escapeHtml(project.repo)}" class="font-mono text-[6.8px] font-bold text-poster-coral-text shrink-0">
+                      GitHub ↗
                     </a>
-                  ` : `<p class="font-mono text-[7.4px] text-poster-muted">${escapeHtml(project.category)}</p>`}
+                  ` : ''}
                 </div>
-                <p class="text-[8px] text-poster-charcoal leading-[1.35]">${escapeHtml(project.description)}</p>
-                <ul class="space-y-0.5 text-[7.8px] text-poster-charcoal pl-3 list-disc leading-[1.32]">
+                <p class="font-mono text-[6.9px] text-poster-muted">${escapeHtml(project.category)}</p>
+                <p class="text-[7.5px] text-poster-charcoal leading-[1.3]">${escapeHtml(project.description)}</p>
+                <ul class="space-y-0.5 text-[7.3px] text-poster-charcoal pl-3 list-disc leading-[1.28]">
                   ${project.highlights.map((hl) => `<li>${escapeHtml(hl)}</li>`).join('')}
                 </ul>
               </article>

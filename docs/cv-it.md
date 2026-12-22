@@ -30,7 +30,7 @@ Ingegneria di piattaforma e governance shift-left per un'organizzazione GitHub E
 - -60% LoC licenziate SonarQube e +70% velocità di estrazione sostituendo vecchi script su VM con workflow schedulati su InfluxDB e dismissione automatica dei progetti temporanei.
 
 ### Technical Architect & Tech Project Lead | Magma S.r.l. · Cliente: Walgreens Boots Alliance (WBA)
-*03/2021 – 08/2025 | Remoto | Throughput di picco fino a ~3.000 TPS*
+*03/2021 – 08/2025 | Remoto | Throughput di picco di oltre 3.000 TPS*
 
 Progettazione di architetture Cloud Native event-driven su Microsoft Azure a supporto della supply chain di oltre 9.000 farmacie, guidando 2 team ingegneristici (13 sviluppatori).
 
@@ -40,7 +40,7 @@ Progettazione di architetture Cloud Native event-driven su Microsoft Azure a sup
 - **Modernizzazione Runtime & Escalation L3:** Upgrade Blue/Green a zero downtime (Java 8→11→17, .NET Core 3→6→8) via Azure DevOps Pipelines ed escalation tecniche L3 dirette verso Microsoft Engineering su difetti AKS/JVM e SDK Service Bus.
 
 **Impatto Misurato:**
-- -30% costi computazionali migrando 23–25 repliche Spring Boot verso 19 istanze serverless C#/.NET Isolated (pre-warming e tuning scale-out).
+- 3.000+ TPS e -30% costi computazionali migrando 23–25 repliche Java/Spring Boot verso 19 Azure Functions serverless C#/.NET 8 Isolated (pre-warming e tuning scale-out).
 - -10% costi cluster grazie ad autoscaling event-driven KEDA su AKS e taratura dei probe di salute.
 - -15% costi ambienti non-prod tramite adozione di Azure Spot Instances per il secondo ambiente dev/test.
 
@@ -82,22 +82,29 @@ Contributo a bandi europei competitivi di ricerca applicata (PICO-E-PRO e PACIB)
 
 ## Progetti Personali, Homelab & IoT
 
-### Infrastruttura Homelab Self-Hosted
-Ambiente bare-metal su Proxmox VE predisposto con Terraform, Docker Compose, reverse proxy, ingress zero-trust e SSO federato OIDC.
+### Infrastruttura Homelab GitOps Dichiarativa
+Stack IaC e GitOps su 4 livelli sopra Proxmox VE con segreti cifrati e SSO federato.
 
-- Hypervisor Proxmox VE (Type-1) con isolamento su VM e container LXC gestiti tramite Terraform.
-- Stack Docker Compose dietro reverse proxy Caddy / Traefik / HAProxy.
-- Rete mesh Tailscale (WireGuard) e Cloudflare Tunnels per zero porte WAN aperte.
-- Storage NFS dedicato per volumi container persistenti e backup.
-- Identity provider OIDC centralizzato (Pocket ID) per Home Assistant (MQTT, Zigbee, Z-Wave, Matter), Immich e Vikunja.
+- Terraform per VM Debian Cloud-Init, container LXC e VirtioFS; Ansible containerizzato per UFW, DOCKER-USER e Docker Engine.
+- Control plane GitOps Komodo con ResourceSync, segreti SOPS + Age, Traefik v3, LLDAP + Pocket ID (OIDC SSO), Tailscale/WireGuard, Cloudflare Tunnels e NFS.
 
-### SmartDisplay — IoT & Edge Bare-Metal — [github.com/pasmimmo/SmartDisplay](https://github.com/pasmimmo/SmartDisplay)
-Riscrittura completa del firmware ESPHome per display circolare ESP32-S3 da 1.28", migrato da cloud proprietario chiuso a integrazione locale in Home Assistant.
+### ESPHome Devices Monorepo — [github.com/pasmimmo/esphome-devices](https://github.com/pasmimmo/esphome-devices)
+Monorepo ESPHome modulare con package condivisi, ADR, Super-Linter, TruffleHog e SonarCloud CI.
 
-- Display IPS SPI pilotato a 80 MHz via DMA con rendering LVGL 8 a 30 FPS.
-- Power gating hardware dell'amplificatore audio I2S (GPIO46) che azzera il fruscio in idle risparmiando ~20 mA.
-- Ring-buffer circolare in memoria per gestione allarmi con priorità LIFO.
-- Passive BLE Proxy integrato per telemetria Bluetooth senza saturare il Wi-Fi.
+- Smart Display (ESP32-S3): LVGL 9 @ 80 MHz SPI DMA, carosello LIFO 10 card, 8 widget, voce okay_nabu Assist/Gemini e TTS, power gating GPIO46, Passive BLE Proxy.
+- Pellet Level Monitor (ESP8266 + VL53L0X ToF): filtro anti-polvere a doppio stadio (mediana + SMA), calibrazione flash live, stima kg e rilevamento guasti ottici.
+
+### Smart Zone Heating (HACS) — [github.com/pasmimmo/ha-smart-zone-heating](https://github.com/pasmimmo/ha-smart-zone-heating)
+Integrazione custom Home Assistant per orchestrare 1–10 zone con valvole motorizzate e generatore comune.
+
+- Cooldown guidato dai Watt, fallback a timer, sicurezza accensione manuale e preset multi-zona dinamici.
+- Pipeline automatica con Pytest, Ruff, Hassfest, validazione HACS e SonarCloud.
+
+### Mercusys Halo CLI & Python SDK — [github.com/pasmimmo/mercusys-halo-cli](https://github.com/pasmimmo/mercusys-halo-cli)
+CLI locale e SDK Python cloud-free per sistemi mesh Wi-Fi Mercusys Halo (H85X/H80X/H70X).
+
+- Doppio trasporto locale: TMP-over-SSH nativo (host-key pinning) e LuCI HTTPS (RSA + AES-128-CBC).
+- Discovery LAN, prenotazioni DHCP CSV conflict-safe (--sync, --dry-run) e switch profili WAN/VLAN.
 
 ---
 

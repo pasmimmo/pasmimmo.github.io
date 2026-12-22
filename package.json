@@ -1,0 +1,19 @@
+{
+  "name": "pasmimmo-github-io",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3-layer architecture portfolio and ATS-friendly CV for Domenico Pascucci (@pasmimmo)",
+  "scripts": {
+    "validate": "node scripts/validate-data.mjs",
+    "docs:generate": "node scripts/generate-docs.mjs",
+    "docs:check": "node scripts/generate-docs.mjs --check",
+    "css:build": "tailwindcss -i src/styles/main.css -o dist/assets/styles.css --minify",
+    "build": "node scripts/build.mjs",
+    "check": "npm run validate && npm run docs:check && npm run build"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

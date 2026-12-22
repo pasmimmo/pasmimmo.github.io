@@ -12,12 +12,12 @@ Metti una **`x`** nella colonna **Conferma (x)** per ogni tecnologia che conosci
 
 | Skill / Tecnologia (Contesto) | Conferma (x) |
 | --- | :---: |
-| Drone CI *(già nei vecchi .md)* | |
-| Azure DevOps Pipelines *(già nei vecchi .md)* | |
+| Drone CI *(già nei vecchi .md)* | X |
+| Azure DevOps Pipelines *(già nei vecchi .md)* | X |
 | GitHub Enterprise Server / Cloud Admin | |
-| GitHub Advanced Security (GHAS / CodeQL / Secret Scanning) | |
+| GitHub Advanced Security (GHAS / CodeQL / Secret Scanning) | X MA CON TRUFFLE HOG|
 | Dependabot / Renovate | |
-| Harbor / Artifactory / GitHub Packages | |
+| Harbor / Artifactory / GitHub Packages | NEXUS PRO|
 | GitHub Actions OIDC (federazione keyless verso cloud) | |
 
 ---
@@ -26,10 +26,10 @@ Metti una **`x`** nella colonna **Conferma (x)** per ogni tecnologia che conosci
 
 | Skill / Tecnologia (Contesto) | Conferma (x) |
 | --- | :---: |
-| Terraform | |
+| Terraform | X PER IL MIO HOMELAB|
 | OpenTofu | |
 | Ansible | |
-| Azure Bicep / ARM Templates | |
+| Azure Bicep / ARM Templates |X |
 | Packer | |
 
 ---
@@ -38,16 +38,16 @@ Metti una **`x`** nella colonna **Conferma (x)** per ogni tecnologia che conosci
 
 | Skill / Tecnologia (Contesto) | Conferma (x) |
 | --- | :---: |
-| Ingress Controller (NGINX Ingress / Traefik / Envoy) | |
+| Ingress Controller (NGINX Ingress / Traefik / Envoy) | X|
 | Kubernetes Gateway API | |
-| Service Mesh (Istio / Linkerd) | |
+| Service Mesh (Istio / Linkerd) | X|
 | cert-manager | |
-| External Secrets Operator (ESO) | |
+| External Secrets Operator (ESO) | X|
 | Policy-as-Code (Kyverno / OPA Gatekeeper) | |
 | Velero (backup/restore Kubernetes) | |
 | Argo Rollouts (canary / blue-green K8s) | |
-| Prometheus (metriche / Alertmanager) | |
-| Loki / ELK / OpenSearch (log aggregation) | |
+| Prometheus (metriche / Alertmanager) | X|
+| Loki / ELK / OpenSearch (log aggregation) | X|
 | OpenTelemetry (tracing distribuito) | |
 | Network Policies / Cilium / Calico | |
 
@@ -57,10 +57,10 @@ Metti una **`x`** nella colonna **Conferma (x)** per ogni tecnologia che conosci
 
 | Skill / Tecnologia (Contesto) | Conferma (x) |
 | --- | :---: |
-| Cosign / Sigstore (firma immagini container) | |
-| SBOM (Syft / Grype / CycloneDX / SPDX) | |
+| Cosign / Sigstore (firma immagini container) | X|
+| SBOM (Syft / Grype / CycloneDX / SPDX) | X|
 | Checkov / tfsec / Kubescape | |
-| Gitleaks / TruffleHog (secret scanning) | |
+| Gitleaks / TruffleHog (secret scanning) | X|
 | OWASP ZAP / DAST | |
 | Hadolint / Dockle (linting Dockerfile) | |
 | SLSA provenance / artifact attestation | |
@@ -71,15 +71,15 @@ Metti una **`x`** nella colonna **Conferma (x)** per ogni tecnologia che conosci
 
 | Skill / Tecnologia (Contesto) | Conferma (x) |
 | --- | :---: |
-| Azure Key Vault | |
-| Azure Container Registry (ACR) | |
-| Azure Application Insights / Azure Monitor | |
+| Azure Key Vault |X |
+| Azure Container Registry (ACR) | X|
+| Azure Application Insights / Azure Monitor | X|
 | Azure Front Door / Application Gateway | |
-| Azure Entra ID (ex Azure AD / RBAC / Managed Identities) | |
-| Azure Durable Functions / Logic Apps | |
-| Azure Storage Accounts / Blob Storage | |
+| Azure Entra ID (ex Azure AD / RBAC / Managed Identities) | X|
+| Azure Durable Functions / Logic Apps |X |
+| Azure Storage Accounts / Blob Storage | X|
 | OCI IAM / Dynamic Groups / VCN / Load Balancer | |
-| OCI Container Registry (OCIR) | |
+| OCI Container Registry (OCIR) |X |
 
 ---
 
@@ -87,19 +87,19 @@ Metti una **`x`** nella colonna **Conferma (x)** per ogni tecnologia che conosci
 
 | Skill / Tecnologia (Contesto) | Conferma (x) |
 | --- | :---: |
-| RabbitMQ *(già nei vecchi .md)* | |
-| Microsoft SQL Server *(già nei vecchi .md)* | |
-| PostgreSQL | |
+| RabbitMQ *(già nei vecchi .md)* |X |
+| Microsoft SQL Server *(già nei vecchi .md)* | X|
+| PostgreSQL | X|
 | Apache Kafka | |
-| gRPC / Protobuf | |
-| OpenAPI / Swagger / AsyncAPI | |
-| Entity Framework Core (EF Core) | |
-| Hibernate / Spring Data JPA | |
+| gRPC / Protobuf |X |
+| OpenAPI / Swagger / AsyncAPI |X |
+| Entity Framework Core (EF Core) |X |
+| Hibernate / Spring Data JPA | X|
 | Resilience4j / Polly (circuit breaker, retry, bulkhead) | |
-| JUnit / Mockito / xUnit / NUnit / Testcontainers | |
+| JUnit / Mockito / xUnit / NUnit / Testcontainers | X|
 | Flyway / Liquibase / EF Migrations | |
-| Node.js / TypeScript (tooling o microservizi) | |
-| Maven / Gradle / NuGet / Poetry / uv | |
+| Node.js / TypeScript (tooling o microservizi) |X |
+| Maven / Gradle / NuGet / Poetry / uv | X|
 
 ---
 
@@ -107,11 +107,11 @@ Metti una **`x`** nella colonna **Conferma (x)** per ogni tecnologia che conosci
 
 | Skill / Tecnologia (Contesto) | Conferma (x) |
 | --- | :---: |
-| CQRS / Event Sourcing | |
-| Outbox Pattern / Saga Pattern | |
+| CQRS / Event Sourcing | X|
+| Outbox Pattern / Saga Pattern | X|
 | C4 Model / Architecture Decision Records (ADR) | |
 | DORA Metrics | |
-| Chaos Engineering / Load Testing (k6 / JMeter / Locust) | |
+| Chaos Engineering / Load Testing (k6 / JMeter / Locust) |X JMETER |
 | ISO 27001 / GDPR / SOC 2 | |
 | Post-mortem Blameless / SLO-SLI-Error Budget | |
 
@@ -123,8 +123,8 @@ Metti una **`x`** nella colonna **Conferma (x)** per ogni tecnologia che conosci
 | --- | :---: |
 | ZFS (pool, dataset, snapshot, replication) | |
 | VLAN / Firewall (nftables / iptables / OPNsense / pfSense) | |
-| Reverse Proxy (Caddy / Nginx Proxy Manager / HAProxy / Traefik) | |
-| MQTT / Zigbee / Z-Wave / Matter (Home Assistant) | |
+| Reverse Proxy (Caddy / Nginx Proxy Manager / HAProxy / Traefik) | X|
+| MQTT / Zigbee / Z-Wave / Matter (Home Assistant) | X|
 | C / C++ Embedded (ESP-IDF / PlatformIO) | |
-| Docker Compose (orchestrazione homelab) | |
-| Systemd / Troubleshooting kernel (`strace`, `perf`, `tcpdump`, `ss`) | |
+| Docker Compose (orchestrazione homelab) |X |
+| Systemd / Troubleshooting kernel (`strace`, `perf`, `tcpdump`, `ss`) | X|

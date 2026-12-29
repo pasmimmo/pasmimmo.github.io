@@ -13,7 +13,7 @@
     "check": "npm run validate && npm run docs:check && npm run build"
   },
   "devDependencies": {
-    "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
     "@fontsource-variable/space-grotesk": "^5.2.0",
     "@fontsource-variable/syne": "^5.2.0",
     "@tailwindcss/cli": "^4.1.0",
